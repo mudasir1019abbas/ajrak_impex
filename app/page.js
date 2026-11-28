@@ -1,80 +1,14 @@
-import Link from "next/link";
 import ImageBox from "@/components/ImageBox";
 import Reveal from "@/components/Reveal";
 import { Button, SectionTitle } from "@/components/UI";
+import HomeProductCarousel from "@/components/HomeProductCarousel";
 import {
   Arrow,
-  Award,
-  Facebook,
   Globe,
-  Instagram,
-  LinkedIn,
-  Mail,
-  ShieldCheck,
-  TikTok,
   Truck,
-  WhatsApp,
 } from "@/components/Icons";
-import ImpactStats from "@/components/ImpactStats";
-import productCategories from "@/data/products";
 import { shippingContainers } from "@/data/images";
-
-const paths = [
-  {
-    title: "Business Registration & Compliance",
-    text: "Coordinate company, tax, trademark and statutory registration requirements with relevant professionals.",
-    action: "Explore Registration",
-    to: "/services/business-registration",
-  },
-  {
-    title: "Business & Foreign Consultancy",
-    text: "Plan import and export, sourcing, purchasing, visas and other cross-border requirements.",
-    action: "Explore Consultancy",
-    to: "/services/business-foreign-consultancy",
-  },
-  {
-    title: "Business Development & Innovation",
-    text: "Develop business ideas, improve existing operations and build practical capabilities.",
-    action: "Explore Development",
-    to: "/services/business-development",
-  },
-];
-
-const reasons = [
-  { icon: Award, title: "Affordable", text: "Global trends at fair prices." },
-  {
-    icon: ShieldCheck,
-    title: "Quality-checked",
-    text: "Products reviewed before they reach you.",
-  },
-  {
-    icon: Globe,
-    title: "Beginner-friendly",
-    text: "Step-by-step guidance, with no jargon.",
-  },
-  {
-    icon: Truck,
-    title: "Transparent",
-    text: "Clear terms and straightforward communication.",
-  },
-];
-
-const steps = [
-  { title: "Inquiry", text: "Send the product, quantity, and destination." },
-  { title: "Quotation", text: "Confirm the supplier, price, and lead time." },
-  { title: "Order", text: "Agree on terms and payment in writing." },
-  { title: "Shipping", text: "Arrange freight and trade documentation." },
-  { title: "Delivery", text: "Complete customs clearance and handover." },
-];
-
-const branchSocialLinks = [
-  { label: "Email", icon: Mail, href: "mailto:ajrakimpex@gmail.com" },
-  { label: "WhatsApp Channel", icon: WhatsApp, href: "https://whatsapp.com/channel/0029Vb9tRqY05MUdmvrAg10L" },
-  { label: "Facebook", icon: Facebook, href: "https://www.facebook.com/ajrakimpex1" },
-  { label: "Instagram", icon: Instagram, href: "https://www.instagram.com/ajrakimpex" },
-  { label: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@ajrakimpex1" },
-  { label: "LinkedIn", icon: LinkedIn, href: "https://www.linkedin.com/in/ajrakimpex" },
-];
+import { homePaths as paths, homeSteps as steps, homeReasons as reasons, branchSocialLinks } from "@/data/home";
 
 export default function Home() {
   return (
@@ -101,17 +35,16 @@ export default function Home() {
               <span className="block">Handled End to End.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-7 text-white/80">
-              Ajrak Impex sources and ships machinery, electronics, consumer
+             We  sources and ships machinery, electronics, consumer
               goods, and industrial chemicals for buyers and sellers in
-              Pakistan, with paperwork, freight, and clearance managed from its
-              Karachi office.
+              Pakistan, with paperwork, freight, and clearance managed from its China, Middle East and Pakistan Offices.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button
-                href="/inquiry"
+                href="/contact"
                 className="min-h-12 w-full px-6 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 sm:w-auto"
               >
-                Send a Trade Inquiry <Arrow className="h-4 w-4" />
+                Contact Our Team <Arrow className="h-4 w-4" />
               </Button>
               <Button
                 href="#trade-routes"
@@ -134,8 +67,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <ImpactStats />
 
       <section id="trade-routes" className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -180,8 +111,8 @@ export default function Home() {
             </Reveal>
           </div>
           <div className="mt-7 text-center">
-            <Button href="/inquiry">
-              Discuss a Trade Inquiry <Arrow className="h-4 w-4" />
+            <Button href="/contact">
+              Discuss Your Trade Requirement <Arrow className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -251,36 +182,7 @@ export default function Home() {
             title="Products for Every Need"
             subtitle="Explore machinery, electronics, gaming gadgets, accessories, toys, travel items, footwear, home goods, kitchen products, jewelry and industrial chemicals."
           />
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {productCategories.map((product, index) => (
-              <Reveal key={product.title} delay={index * 80} direction="zoom">
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <ImageBox
-                      src={product.image}
-                      alt={product.alt}
-                      fill
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="min-h-10 text-left font-bold leading-5 text-navy-800 group-hover:text-maroon-700">
-                      {product.title}
-                    </h3>
-                    <p className="mt-1 flex-1 text-left text-sm leading-5 text-slate-600">
-                      {product.description}
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-maroon-700">
-                      Explore category <Arrow className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <HomeProductCarousel />
           <div className="mt-7 text-center">
             <Button href="/products" variant="outline">
               View All Categories <Arrow className="h-4 w-4" />
@@ -288,6 +190,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <section className="ajrak-pattern py-14" id="layers-to-work">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
@@ -337,34 +240,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ajrak-pattern py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            eyebrow="Our trade process"
-            title="How We Work"
-            subtitle="A clear five-step flow from your initial enquiry to final delivery."
-          />
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 80}>
-                <li className="h-full rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-maroon-700 font-bold text-white">
-                    {index + 1}
-                  </span>
-                  <h3 className="mt-4 font-bold text-navy-800">{step.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{step.text}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-          <div className="mt-7 text-center">
-            <Button href="/how-we-work" variant="outline">
-              View the Full Process <Arrow className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-white py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <Reveal direction="left">
@@ -399,24 +274,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ajrak-pattern-dark py-14 text-center text-white">
-        <Reveal className="mx-auto max-w-2xl px-4">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">
-            Ready to Begin?
-          </h2>
-          <p className="mt-3 text-white/75">
-            Your first step into global trade is a single message away.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a
-              href="mailto:ajrakimpex@gmail.com"
-              className="inline-flex items-center rounded-md border border-white px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-navy-800"
-            >
-              Send an Email
-            </a>
-          </div>
-        </Reveal>
-      </section>
     </>
   );
 }

@@ -112,7 +112,7 @@ export default async function BusinessModelPage({ params }) {
           </aside>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Button href={`/inquiry?engagement=${details.engagement}`}>Discuss this model <Arrow className="h-4 w-4" /></Button>
+            <Button href="/contact">Discuss this model <Arrow className="h-4 w-4" /></Button>
             <Link href="/#layers-to-work" className="font-semibold text-maroon-700 hover:underline">
               Compare all three models
             </Link>

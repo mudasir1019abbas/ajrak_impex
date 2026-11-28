@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
@@ -43,9 +42,6 @@ export default async function ServicePage({ params }) {
                   <article className="flex h-full flex-col rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
                     <h2 className="text-lg font-bold text-navy-800">{item.title}</h2>
                     <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{item.overview}</p>
-                    <Link href={`/services/${item.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-maroon-700">
-                      View details <Arrow className="h-4 w-4" />
-                    </Link>
                   </article>
                 </Reveal>
               ))}
@@ -56,7 +52,7 @@ export default async function ServicePage({ params }) {
           <div className="mx-auto max-w-2xl px-4">
             <h2 className="text-2xl font-extrabold text-navy-800">Need guidance on this division?</h2>
             <p className="mt-3 text-slate-600">Share your requirement and the relevant team will explain the next steps.</p>
-            <Button href={`/inquiry?service=${encodeURIComponent(division.title)}`} className="mt-5">Request a Consultation <Arrow className="h-4 w-4" /></Button>
+            <Button href="/contact" className="mt-5">Request a Consultation <Arrow className="h-4 w-4" /></Button>
           </div>
         </section>
       </>
@@ -99,7 +95,7 @@ export default async function ServicePage({ params }) {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/65">Consultation</p>
             <h2 className="mt-2 text-xl font-extrabold">Discuss this service</h2>
             <p className="mt-3 text-sm leading-6 text-white/75">Tell us what you need and we will help identify the appropriate next step.</p>
-            <Button href={`/inquiry?service=${encodeURIComponent(divisionForService?.title || service.title)}`} variant="light" className="mt-5 w-full">Send an Inquiry <Arrow className="h-4 w-4" /></Button>
+            <Button href="/contact" variant="light" className="mt-5 w-full">Contact Our Team <Arrow className="h-4 w-4" /></Button>
             <a href="https://wa.me/923005310821" target="_blank" rel="noreferrer" className="mt-3 block text-center text-sm font-semibold text-white underline">
               Chat on WhatsApp
             </a>

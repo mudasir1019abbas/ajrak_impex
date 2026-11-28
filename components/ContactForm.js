@@ -82,15 +82,8 @@ export default function ContactForm() {
       >
         <h2 className="text-xl font-extrabold text-navy-800">Send Us a Message</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Send general questions, partnership notes, or office inquiries here.
-          For a specific product quote or investment request, visit our{" "}
-          <Link
-            href="/inquiry"
-            className="font-semibold text-maroon-700 underline"
-          >
-            Product &amp; Trade Inquiry
-          </Link>{" "}
-          page.
+          Send product questions, partnership notes, trade requirements,
+          or office enquiries here.
         </p>
 
         <div className="mt-6 space-y-4">

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import { Menu, Close, ChevronDown, User } from "@/components/Icons";
 import { useAuth } from "@/context/AuthContext";
+import { navItems } from "@/data/navigation";
 
 // Same behaviour as react-router's <NavLink>: "/" only matches exactly,
 // every other link is also active on its sub-pages.
@@ -19,61 +20,7 @@ const isGroupActive = (pathname, item) =>
 const linkClass = (isActive) =>
   `relative py-1 text-sm font-medium transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:bg-maroon-700 after:transition-all after:duration-300 hover:text-maroon-700 ${isActive ? "text-maroon-700 after:w-full" : "text-slate-700 after:w-0 hover:after:w-full"
   }`;
-const nav = [
-  { label: "Home", to: "/" },
-  {
-    label: "About Us",
-    to: "/about",
-    children: [
-      { label: "Company Overview", to: "/about#company-overview" },
-      { label: "Mission & Vision", to: "/about#mission-vision" },
-      { label: "Partner Network", to: "/about#partner-network" },
-      { label: "Legal Info", to: "/legal#company-information" },
-      { label: "Legal FAQs", to: "/legal/faqs" },
-      { label: "Our Team", to: "/team" },
-    ],
-  },
-  {
-    label: "Our Services",
-    to: "/services",
-    children: [
-      { label: "Global Trade", to: "/global-trade" },
-      { label: "Business Registration & Compliance", to: "/services/business-registration" },
-      { label: "Business & Foreign Consultancy", to: "/services/business-foreign-consultancy" },
-      { label: "Business Development & Innovation", to: "/services/business-development" },
-    ],
-  },
-  {
-    label: "Products",
-    to: "/products",
-    children: [
-      { label: "Machinery", to: "/products/machinery" },
-      { label: "Electronic Items", to: "/products/electronic-items" },
-      { label: "Gaming Gadgets", to: "/products/gaming-gadgets" },
-      { label: "Other Gadgets", to: "/products/other-gadgets" },
-      { label: "Mobile Accessories", to: "/products/mobile-accessories" },
-      { label: "Toys", to: "/products/toys" },
-      { label: "Sleeping and Traveling Items", to: "/products/sleeping-and-traveling-items" },
-      { label: "Shoes", to: "/products/shoes" },
-      { label: "Home Décor", to: "/products/home-decor" },
-      { label: "Kitchen Accessories", to: "/products/kitchen-accessories" },
-      { label: "Jewelry", to: "/products/jewelry" },
-      { label: "Industrial Chemicals", to: "/products/industrial-chemicals" },
-    ],
-  },
-  { label: "How We Work", to: "/how-we-work" },
-  {
-    label: "Resources",
-    to: "/news",
-    children: [
-      { label: "Business Guides", to: "/news#business-guides" },
-      { label: "News & Updates", to: "/news" },
-      { label: "Articles & Insights", to: "/news" },
-    ],
-  },
-  { label: "Inquiry", to: "/inquiry" },
-  { label: "Contact Us", to: "/contact" },
-];
+const nav = navItems;
 
 export default function Navbar() {
   const pathname = usePathname();

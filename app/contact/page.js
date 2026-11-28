@@ -2,19 +2,12 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { PageHero } from "@/components/UI";
 import { MapPin, Phone, Mail } from "@/components/Icons";
+import { contactInfo } from "@/data/contact";
 
 export const metadata = {
   title: "Contact Us",
   description:
     "Contact Ajrak Impex International with general questions, partnership notes, or office inquiries.",
-};
-const contactInfo = {
-  company: "Ajrak Impex International (SMC-Private) Limited",
-  registration: "Reg. No. K399826 · PP/REG/INC No. 0360593",
-  headOffice: "A-1517, Gulshan-e-Hadeed Phase 2, Bin Qasim Town Road, Karachi",
-  branchOffice: "Abid Colony, Mirwah Road, Khairpur",
-  phones: ["+92-300-5310821"],
-  emails: ["ajrakimpex@gmail.com"],
 };
 
 export default function Contact() {
@@ -48,10 +41,18 @@ export default function Contact() {
                 <a href="https://www.facebook.com/Ajrakimpex" target="_blank" rel="noreferrer" className="rounded-md border border-maroon-700 px-4 py-2 text-sm font-semibold text-maroon-700 transition hover:bg-maroon-50">Facebook</a>
               </div>
             </div>
-            <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-              <h3 className="font-bold text-navy-800">Careers</h3>
-              <p className="mt-2 text-sm text-slate-600">Interested in working with us? Send your introduction and CV by email.</p>
-              <a href="mailto:ajrakimpex@gmail.com?subject=Career%20enquiry" className="mt-3 inline-block text-sm font-semibold text-maroon-700 underline">Email us about careers</a>
+            <div className="overflow-hidden rounded-xl shadow-sm ring-1 ring-slate-100">
+              <iframe
+                title="Ajrak Impex location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5498.441593668943!2d68.75171595474983!3d27.52950170993047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3935db0046529859%3A0xc585d1a43d29d849!2sAjrak%20IMPEX!5e0!3m2!1sen!2s!4v1795894152124!5m2!1sen!2s"
+                width="600"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="h-[350px] w-full sm:h-[450px]"
+              />
             </div>
           </Reveal>
         </div>

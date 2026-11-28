@@ -1,20 +1,15 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
-import { Arrow, Award, Globe, ShieldCheck, Truck } from "@/components/Icons";
+import { Arrow } from "@/components/Icons";
 import Link from "next/link";
+import { aboutValues as values, aboutStripItems } from "@/data/pages";
 
 export const metadata = {
   title: "About Us",
   description: "A Karachi-based import-export company opening global trade to a new generation.",
 };
 
-const values = [
-  { icon: Globe, title: "Accessible", text: "Trade should not require years of experience." },
-  { icon: ShieldCheck, title: "Trustworthy", text: "Clear terms and honest communication, always." },
-  { icon: Award, title: "Quality", text: "Products we are proud to stand behind." },
-  { icon: Truck, title: "Growth", text: "When our partners grow, we grow." },
-];
 
 export default function About() {
   return (
@@ -26,12 +21,7 @@ export default function About() {
 
       <section id="strip" className="bg-maroon-700 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-evenly gap-x-6 gap-y-3 px-4 py-4 text-center text-sm font-semibold sm:px-6 lg:px-8">
-          {[
-            "Registered Company",
-            "Offices in Karachi & Khairpur",
-            "Beginner-Friendly",
-            "Quality-Checked Products",
-          ].map((item) => (
+          {aboutStripItems.map((item) => (
             <span key={item} className="inline-flex items-center gap-3">
               <span>{item}</span>
             </span>
@@ -100,38 +90,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="ajrak-pattern py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle title="Three Ways to Grow With Us" />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: "Import with support",
-                text: "We guide you through sourcing, logistics and customs clearance, so you can launch without the guesswork.",
-              },
-              {
-                title: "Invest in a product",
-                text: "Explore backing an existing product line and sharing in its profit based on performance.",
-              },
-              {
-                title: "Become a shareholder",
-                text: "Discuss becoming a shareholder and growing alongside the company under a separate written agreement.",
-              },
-            ].map((model, index) => (
-              <Reveal key={model.title} delay={index * 100}>
-                <article className="h-full rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-                  <h3 className="text-lg font-bold text-navy-800">{model.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{model.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-slate-600">
-            Investment involves risk. Returns are not guaranteed and any investment or shareholding is subject to a separate written agreement.
-            {" "}<Link href="/legal#risk" className="font-semibold text-maroon-700 underline">Read the risk disclaimer</Link>.
-          </p>
-        </div>
-      </section>
+    
 
       <section id="mission-vision" className="scroll-mt-24 bg-white py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:px-8">

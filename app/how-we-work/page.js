@@ -1,53 +1,27 @@
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { howWeWorkSteps as steps } from "@/data/pages";
 
 export const metadata = {
   title: "How We Work",
-  description: "Learn Ajrak Impex International's five-step trade process from inquiry and quotation to delivery.",
+  description: "Learn Ajrak Impex International's five-step trade process from your first contact to delivery.",
 };
 
-const steps = [
-  {
-    title: "Inquiry",
-    text: "The customer sends the product, quantity, and destination.",
-    detail: "Share the product name or specification, required quantity, preferred packing, and destination country. We use these details to confirm the sourcing route and prepare the next step.",
-  },
-  {
-    title: "Quotation",
-    text: "Supplier, price, and lead time are confirmed.",
-    detail: "We coordinate supplier and price details, clarify the available quantity, and confirm the expected lead time. Special specifications or delivery requirements are discussed before the order is confirmed.",
-  },
-  {
-    title: "Order",
-    text: "Terms and payment are agreed upon in writing.",
-    detail: "Commercial terms, product details, quantity, payment conditions, and delivery arrangements are documented and agreed upon in writing before shipment planning begins.",
-  },
-  {
-    title: "Shipping",
-    text: "Freight and import/export documentation are arranged.",
-    detail: "The shipment is prepared with the agreed freight method and required import/export paperwork. Documentation is coordinated for the origin, transit, and destination requirements.",
-  },
-  {
-    title: "Delivery",
-    text: "Customs clearance and handover are completed.",
-    detail: "The shipment moves through customs clearance and the agreed delivery process. After clearance and handover are completed, the goods are made available to the customer at the confirmed location.",
-  },
-];
 
 export default function HowWeWorkPage() {
   return (
     <>
       <PageHero
         title="How We Work"
-        text="A clear, documented trade process from first inquiry to final handover."
+        text="A clear, documented trade process from first contact to final handover."
       />
 
       <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Our trade process"
-            title="Five Steps From Inquiry to Delivery"
+            title="Five Steps From Contact to Delivery"
             subtitle="Each stage is confirmed and documented so that product, commercial, shipping, and delivery details remain clear."
           />
 
@@ -79,15 +53,15 @@ export default function HowWeWorkPage() {
             </p>
           </Reveal>
           <Reveal direction="right" className="rounded-xl bg-navy-800 p-6 text-white shadow-lg sm:p-8">
-            <h3 className="text-xl font-bold">Prepare Your Inquiry</h3>
+            <h3 className="text-xl font-bold">Prepare Your Requirement</h3>
             <ul className="mt-5 space-y-3 text-sm leading-6 text-white/80">
               <li>Product name or specifications</li>
               <li>Required quantity and packing</li>
               <li>Destination country or port</li>
               <li>Preferred timing and special requirements</li>
             </ul>
-            <Button href="/inquiry" variant="light" className="mt-6 w-full">
-              Submit an Inquiry <Arrow className="h-4 w-4" />
+            <Button href="/contact" variant="light" className="mt-6 w-full">
+              Contact Our Team <Arrow className="h-4 w-4" />
             </Button>
           </Reveal>
         </div>

@@ -1,26 +1,13 @@
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { careerOpportunities as opportunities } from "@/data/pages";
 
 export const metadata = {
   title: "Careers",
   description: "Interested in working with Ajrak Impex? Send your introduction and CV by email.",
 };
 
-const opportunities = [
-  {
-    title: "Global trade and sourcing",
-    text: "Help connect customers with products and suppliers across international markets.",
-  },
-  {
-    title: "Operations and logistics",
-    text: "Support the planning, documentation and coordination that move orders from supplier to destination.",
-  },
-  {
-    title: "Customer and business development",
-    text: "Build trusted relationships and help customers take their next step in global trade.",
-  },
-];
 
 export default function Careers() {
   return (

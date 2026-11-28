@@ -1,20 +1,13 @@
 import Reveal from "@/components/Reveal";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
-import { Arrow, Globe, Container, Plane, FileCheck, Truck } from "@/components/Icons";
+import { Arrow } from "@/components/Icons";
+import { globalTradeAreas as areas } from "@/data/pages";
 
 export const metadata = {
   title: "Global Trade",
   description: "Import, export, sourcing, purchasing and trade facilitation support through Ajrak Impex International.",
 };
 
-const areas = [
-  { icon: Plane, title: "Import Consultancy", text: "Plan product selection, supplier communication, shipment and import requirements." },
-  { icon: Globe, title: "Export Consultancy", text: "Prepare export enquiries around market research, documentation and buyer communication." },
-  { icon: Container, title: "Global Sourcing", text: "Define product specifications and coordinate suitable supplier quotations." },
-  { icon: FileCheck, title: "International Purchasing", text: "Organise purchasing requirements, commercial terms and logistics follow-up." },
-  { icon: Truck, title: "Trade Facilitation", text: "Coordinate introductions to logistics and professional service providers for the next step." },
-  { icon: Globe, title: "Business Opportunities", text: "Discuss emerging product or market opportunities and practical entry requirements." },
-];
 
 export default function GlobalTradePage() {
   return (
@@ -64,7 +57,7 @@ export default function GlobalTradePage() {
                 </li>
               ))}
             </ol>
-            <Button href="/inquiry?service=Global%20Trade" variant="light" className="mt-6 w-full">Submit a Trade Inquiry <Arrow className="h-4 w-4" /></Button>
+            <Button href="/contact" variant="light" className="mt-6 w-full">Contact Our Trade Team <Arrow className="h-4 w-4" /></Button>
           </Reveal>
         </div>
       </section>

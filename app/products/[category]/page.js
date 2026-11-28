@@ -6,7 +6,7 @@ import { Button, PageHero, SectionTitle } from "@/components/UI";
 import productCategories from "@/data/products";
 
 const tradeSteps = [
-  ["Inquiry", "Share the product, specifications, quantity, and destination."],
+  ["Contact", "Share the product, specifications, quantity, and destination."],
   ["Quotation", "Review sourcing options, pricing, lead time, and applicable terms."],
   ["Order", "Confirm the order and responsibilities in writing before proceeding."],
   ["Shipping", "Coordinate freight and prepare the required trade documentation."],
@@ -35,7 +35,7 @@ export default async function ProductCategoryPage({ params }) {
 
   if (!category) notFound();
 
-  const inquiryHref = `/inquiry?category=${encodeURIComponent(category.title)}`;
+  const contactHref = "/contact";
 
   return (
     <>
@@ -52,9 +52,9 @@ export default async function ProductCategoryPage({ params }) {
             </h2>
             <p className="mt-4 leading-7 text-slate-600">{category.overview}</p>
             <p className="mt-3 text-sm leading-6 text-slate-500">
-              Product specifications, availability, pricing, and minimum quantities are confirmed for each inquiry.
+              Product specifications, availability, pricing, and minimum quantities are confirmed for each request.
             </p>
-            <Button href={inquiryHref} className="mt-6">
+            <Button href={contactHref} className="mt-6">
               Request a Trade Quotation <Arrow className="h-4 w-4" />
             </Button>
           </Reveal>
@@ -140,7 +140,7 @@ export default async function ProductCategoryPage({ params }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="How it works"
-            title="From inquiry to delivery"
+            title="From contact to delivery"
             subtitle="A clear five-step process keeps product requirements, costs, and responsibilities aligned."
           />
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -155,7 +155,7 @@ export default async function ProductCategoryPage({ params }) {
             ))}
           </ol>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={inquiryHref}>
+            <Button href={contactHref}>
               Ask About {category.title} <Arrow className="h-4 w-4" />
             </Button>
             <Button href="/products" variant="outline">Browse All Categories</Button>
