@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import Logo from "@/components/Logo";
 import { footerSitemap as sitemap, footerSocialLinks as socialLinks } from "@/data/navigation";
 
-// The year is cached, so the footer stays part of the static shell instead of
-// forcing every page to render at request time.
-async function CurrentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
+// Year is baked in at build time — fine for a static value.
+const currentYear = new Date().getFullYear();
 
 export default function Footer() {
   return (
@@ -76,7 +70,7 @@ export default function Footer() {
 
       <div className="bg-maroon-700">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-6 py-3 text-xs text-white/85 sm:flex-row sm:px-8 lg:px-12">
-          <p>&copy; <CurrentYear /> Ajrak Impex International. All rights reserved.</p>
+          <p>&copy; {currentYear} Ajrak Impex International. All rights reserved.</p>
           <p>Import &bull; Invest &bull; Grow</p>
         </div>
       </div>

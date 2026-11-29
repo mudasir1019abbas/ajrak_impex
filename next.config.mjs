@@ -4,6 +4,9 @@ const nextConfig = {
   // .next/standalone output the server can start with `node server.js`.
   output: "standalone",
 
+  // "use cache" and `instant` route-segment config require this flag.
+  cacheComponents: true,
+
   images: {
     remotePatterns: [
       {

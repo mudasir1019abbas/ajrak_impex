@@ -54,9 +54,6 @@ const models = {
 // Every valid URL is known at build time. Unknown URLs must render fully before the
 // response is sent, so they return a real 404 status (not a 200 "soft 404").
 export const ensureStatic = "navigation";
-// All valid params are prerendered, so there is nothing to stream; skip the
-// "instant navigation" dev check that asks for <Suspense> around `params`.
-export const instant = false;
 
 export function generateStaticParams() {
   return Object.keys(models).map((model) => ({ model }));
