@@ -6,6 +6,8 @@ const nextConfig = {
 
   // "use cache" and `instant` route-segment config require this flag.
   cacheComponents: true,
+  // Required alongside cacheComponents (Next.js warns if omitted).
+  partialPrefetching: true,
 
   images: {
     remotePatterns: [
