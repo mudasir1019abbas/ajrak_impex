@@ -24,8 +24,10 @@ authentication, database access, and image optimization require a running Node.j
 3. Configure the app commands:
    - Install: `npm ci`
    - Build: `npm run build`
-   - Start: `npm run start -- -p $PORT`
+   - Start: `npm start`
 4. Add the production environment variables below in hPanel, then deploy.
+
+The start script uses the `PORT` environment variable provided by Hostinger.
 
 | Variable | Value |
 | --- | --- |
