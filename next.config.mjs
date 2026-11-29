@@ -19,17 +19,8 @@ const nextConfig = {
     ],
   },
 
-  // Next.js 16 uses Turbopack for production builds. @tailwindcss/turbopack
-  // is required so Tailwind v4 CSS (@theme, @apply, etc.) is processed
-  // correctly — postcss.config does NOT work with Turbopack's CSS pipeline.
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Turbopack config is dev-only. Production CSS is handled by
+  // @tailwindcss/postcss via postcss.config.mjs (see Next.js 16 CSS docs).
 };
 
 export default nextConfig;
