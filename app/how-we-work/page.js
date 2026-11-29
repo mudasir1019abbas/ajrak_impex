@@ -2,11 +2,13 @@ import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { howWeWorkSteps as steps } from "@/data/pages";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "How We Work",
   description: "Learn Ajrak Impex International's five-step trade process from your first contact to delivery.",
-};
+  path: "/how-we-work",
+});
 
 
 export default function HowWeWorkPage() {

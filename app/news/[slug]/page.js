@@ -4,7 +4,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
 import { PageHero } from "@/components/UI";
+import JsonLd from "@/components/JsonLd";
 import { newsArticles } from "../page";
+import { SITE_NAME, buildPageMetadata, getSiteUrl } from "@/lib/seo";
 // Every valid URL is known at build time. Unknown URLs must render fully before the
 // response is sent, so they return a real 404 status (not a 200 "soft 404").
 export const ensureStatic = "navigation";
@@ -16,7 +18,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = newsArticles.find((item) => item.slug === slug);
-  return article ? { title: article.title, description: article.text } : {};
+  if (!article) return {};
+
+  const leadImage = article.images?.[0];
+  return buildPageMetadata({
+    title: article.title,
+    description: article.text,
+    path: `/news/${article.slug}`,
+    type: "article",
+    ...(leadImage ? { image: leadImage.src, imageAlt: leadImage.alt } : {}),
+  });
 }
 
 export default async function NewsArticlePage({ params }) {
@@ -25,8 +36,34 @@ export default async function NewsArticlePage({ params }) {
 
   if (!article) notFound();
 
+  const siteUrl = getSiteUrl();
+  const parsedDate = Date.parse(article.date);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.text,
+    ...(Number.isNaN(parsedDate) ? {} : { datePublished: new Date(parsedDate).toISOString() }),
+    ...(article.images?.length ? { image: article.images.map((img) => `${siteUrl}${img.src}`) } : {}),
+    author: { "@type": "Organization", name: SITE_NAME, url: siteUrl },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    mainEntityOfPage: `${siteUrl}/news/${article.slug}`,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "News", item: `${siteUrl}/news` },
+      { "@type": "ListItem", position: 3, name: article.title, item: `${siteUrl}/news/${article.slug}` },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <PageHero title={article.title} text={article.text} />
       <article className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

@@ -2,40 +2,78 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { contactInfo } from "@/data/contact";
+import { footerSocialLinks } from "@/data/navigation";
+import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TITLE, SITE_NAME, getSiteUrl } from "@/lib/seo";
 
-// Ensure the URL always has a protocol so `new URL()` doesn't throw.
-const _rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
-const siteUrl = /^https?:\/\//i.test(_rawSiteUrl) ? _rawSiteUrl : `https://${_rawSiteUrl}`;
-
-const description =
-  "A Karachi-based import-export company helping young professionals start, invest, and grow in global trade. No experience needed.";
+const siteUrl = getSiteUrl();
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ajrak Impex International | Import, Invest & Grow with Global Trade",
-    template: "%s | Ajrak Impex International",
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description,
+  description: DEFAULT_DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
-    siteName: "Ajrak Impex International",
-    title: "Ajrak Impex International | Import, Invest & Grow with Global Trade",
-    description,
-    images: [{ url: "/images/shipping-containers.jpg", alt: "Shipping containers" }],
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+    images: [{ url: DEFAULT_OG_IMAGE.url, alt: DEFAULT_OG_IMAGE.alt }],
   },
-  verification: {
-    google: "mElq-hBq2k0Lzxet7tiQ2tgTplIOK8tQNDyXzIhmQO4",
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const socialUrls = footerSocialLinks
+  .map((item) => item.href)
+  .filter((href) => href && href.startsWith("https://"));
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: contactInfo.company,
+  alternateName: SITE_NAME,
+  url: siteUrl,
+  logo: `${siteUrl}/images/logo/ajrak-bull-emblem.png`,
+  email: contactInfo.emails[0],
+  telephone: contactInfo.phones[0],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contactInfo.headOffice,
+    addressLocality: "Karachi",
+    addressCountry: "PK",
+  },
+  sameAs: socialUrls,
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: siteUrl,
+  name: SITE_NAME,
+  publisher: { "@id": `${siteUrl}/#organization` },
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body >
+      <body>
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <AuthProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />

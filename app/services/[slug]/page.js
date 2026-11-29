@@ -3,6 +3,8 @@ import Reveal from "@/components/Reveal";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { Arrow } from "@/components/Icons";
 import { serviceDivisions, services, getServiceBySlug, getServicesByDivision } from "@/data/services";
+import JsonLd from "@/components/JsonLd";
+import { buildPageMetadata, getSiteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return [
@@ -15,11 +17,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const division = serviceDivisions.find((item) => item.slug === slug);
   const service = getServiceBySlug(slug);
-  const title = division?.title || service?.title || "Services";
-  return {
-    title,
-    description: division?.description || service?.overview,
-  };
+  if (!division && !service) return {};
+
+  return buildPageMetadata({
+    title: division?.title || service.title,
+    description: division?.description || service.overview,
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }) {
@@ -28,10 +32,33 @@ export default async function ServicePage({ params }) {
   const service = getServiceBySlug(slug);
   if (!division && !service) notFound();
 
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/services/${slug}`;
+  const itemTitle = division?.title || service.title;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+      { "@type": "ListItem", position: 3, name: itemTitle, item: pageUrl },
+    ],
+  };
+
   if (division) {
     const divisionServices = getServicesByDivision(division.slug);
+    const collectionJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: division.title,
+      description: division.description,
+      url: pageUrl,
+    };
+
     return (
       <>
+        <JsonLd data={collectionJsonLd} />
+        <JsonLd data={breadcrumbJsonLd} />
         <PageHero title={division.title} text={division.description} />
         <section className="bg-white py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -60,8 +87,20 @@ export default async function ServicePage({ params }) {
   }
 
   const divisionForService = serviceDivisions.find((item) => item.slug === service.division);
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.description || service.overview,
+    serviceType: divisionForService?.title || "Business & Trade Consultancy",
+    provider: { "@id": `${siteUrl}/#organization` },
+    url: pageUrl,
+  };
+
   return (
     <>
+      <JsonLd data={serviceJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <PageHero title={service.title} text={service.overview} />
       <section className="bg-white py-14">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">

@@ -3,12 +3,14 @@ import ContactForm from "@/components/ContactForm";
 import { PageHero } from "@/components/UI";
 import { MapPin, Phone, Mail } from "@/components/Icons";
 import { contactInfo } from "@/data/contact";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact Us",
   description:
     "Contact Ajrak Impex International with general questions, partnership notes, or office inquiries.",
-};
+  path: "/contact",
+});
 
 export default function Contact() {
   return (

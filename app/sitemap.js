@@ -1,0 +1,72 @@
+import { getSiteUrl } from "@/lib/seo";
+import productCategories from "@/data/products";
+import { serviceDivisions, services } from "@/data/services";
+import { newsArticles } from "@/app/news/page";
+
+const STATIC_LAST_MODIFIED = new Date("2026-11-29T00:00:00.000Z");
+
+const staticRoutes = [
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/products", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/global-trade", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/how-we-work", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/team", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/news", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/careers", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/models/trade-with-us", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/models/back-a-product", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/models/grow-with-us", changeFrequency: "monthly", priority: 0.8 },
+];
+
+export default function sitemap() {
+  const siteUrl = getSiteUrl();
+
+  const staticEntries = staticRoutes.map(({ path, changeFrequency, priority }) => ({
+    url: `${siteUrl}${path === "/" ? "" : path}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency,
+    priority,
+  }));
+
+  const productEntries = productCategories.map((category) => ({
+    url: `${siteUrl}/products/${category.slug}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const divisionEntries = serviceDivisions.map((division) => ({
+    url: `${siteUrl}/services/${division.slug}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  const serviceEntries = services.map((service) => ({
+    url: `${siteUrl}/services/${service.slug}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const newsEntries = newsArticles.map((article) => {
+    const parsed = Date.parse(article.date);
+    return {
+      url: `${siteUrl}/news/${article.slug}`,
+      lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    };
+  });
+
+  return [
+    ...staticEntries,
+    ...productEntries,
+    ...divisionEntries,
+    ...serviceEntries,
+    ...newsEntries,
+  ];
+}

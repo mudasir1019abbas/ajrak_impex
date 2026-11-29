@@ -2,11 +2,13 @@ import Reveal from "@/components/Reveal";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { Arrow } from "@/components/Icons";
 import { globalTradeAreas as areas } from "@/data/pages";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Global Trade",
   description: "Import, export, sourcing, purchasing and trade facilitation support through Ajrak Impex International.",
-};
+  path: "/global-trade",
+});
 
 
 export default function GlobalTradePage() {

@@ -3,11 +3,13 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero } from "@/components/UI";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Our Team",
   description: "Meet the leadership and teams supporting Ajrak Impex International.",
-};
+  path: "/team",
+});
 
 const placeholderAvatar = "/images/illustrations/team-placeholder-avatar.svg";
 const placeholderAvatarAlt = "Monogram avatar for a team member to be announced";

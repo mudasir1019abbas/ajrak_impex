@@ -1,10 +1,12 @@
 import { PageHero } from "@/components/UI";
 import NewsList from "@/components/NewsList";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "News",
   description: "News, guides and stories from the world of Ajrak and global trade.",
-};
+  path: "/news",
+});
 
 export const newsArticles = [
   {

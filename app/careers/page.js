@@ -2,11 +2,13 @@ import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { careerOpportunities as opportunities } from "@/data/pages";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Careers",
   description: "Interested in working with Ajrak Impex? Send your introduction and CV by email.",
-};
+  path: "/careers",
+});
 
 
 export default function Careers() {

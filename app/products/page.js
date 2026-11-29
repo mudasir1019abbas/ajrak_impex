@@ -3,11 +3,13 @@ import ProductCatalog from "@/components/ProductCatalog";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { Arrow, Container, FileCheck, Globe } from "@/components/Icons";
 import productCategories from "@/data/products";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Products & Categories",
   description: "Browse machinery, electronics, gadgets, toys, footwear, home goods, jewelry and industrial chemicals.",
-};
+  path: "/products",
+});
 
 const support = [
   { icon: Globe, title: "Global sourcing", text: "Discuss product options, budgets and sourcing with our team." },

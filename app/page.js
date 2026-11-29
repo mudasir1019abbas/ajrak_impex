@@ -9,6 +9,11 @@ import {
 } from "@/components/Icons";
 import { shippingContainers } from "@/data/images";
 import { homePaths as paths, homeSteps as steps, homeReasons as reasons, branchSocialLinks } from "@/data/home";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  path: "/",
+});
 
 export default function Home() {
   return (

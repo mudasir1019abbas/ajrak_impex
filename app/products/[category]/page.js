@@ -3,7 +3,9 @@ import ImageBox from "@/components/ImageBox";
 import Reveal from "@/components/Reveal";
 import { Arrow, Container, FileCheck, Globe, Truck } from "@/components/Icons";
 import { Button, PageHero, SectionTitle } from "@/components/UI";
+import JsonLd from "@/components/JsonLd";
 import productCategories from "@/data/products";
+import { buildPageMetadata, getSiteUrl } from "@/lib/seo";
 
 const tradeSteps = [
   ["Contact", "Share the product, specifications, quantity, and destination."],
@@ -22,10 +24,13 @@ export async function generateMetadata({ params }) {
   const category = productCategories.find((item) => item.slug === slug);
 
   return category
-    ? {
+    ? buildPageMetadata({
         title: category.title,
         description: category.overview,
-      }
+        path: `/products/${category.slug}`,
+        image: category.image,
+        imageAlt: category.alt,
+      })
     : {};
 }
 
@@ -36,9 +41,40 @@ export default async function ProductCategoryPage({ params }) {
   if (!category) notFound();
 
   const contactHref = "/contact";
+  const siteUrl = getSiteUrl();
+  const categoryUrl = `${siteUrl}/products/${category.slug}`;
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: category.title,
+    description: category.overview,
+    url: categoryUrl,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: category.products.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.title,
+        image: product.image,
+      })),
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${siteUrl}/products` },
+      { "@type": "ListItem", position: 3, name: category.title, item: categoryUrl },
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={collectionJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <PageHero title={category.title} text={category.description} />
 
       <section className="bg-white py-12 sm:py-14">

@@ -4,11 +4,13 @@ import { Button, PageHero, SectionTitle } from "@/components/UI";
 import { Arrow } from "@/components/Icons";
 import Link from "next/link";
 import { aboutValues as values, aboutStripItems } from "@/data/pages";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "About Us",
   description: "A Karachi-based import-export company opening global trade to a new generation.",
-};
+  path: "/about",
+});
 
 
 export default function About() {

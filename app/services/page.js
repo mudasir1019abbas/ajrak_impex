@@ -3,11 +3,13 @@ import Reveal from "@/components/Reveal";
 import { PageHero, SectionTitle, Button } from "@/components/UI";
 import { Arrow, ShieldCheck, Globe, Award } from "@/components/Icons";
 import { serviceDivisions, services } from "@/data/services";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Our Services",
   description: "Business registration, consultancy, global trade and development services coordinated through Ajrak Impex International.",
-};
+  path: "/services",
+});
 
 const divisionIcons = [ShieldCheck, Globe, Award];
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero } from "@/components/UI";
+import { buildPageMetadata } from "@/lib/seo";
 
 const models = {
   "trade-with-us": {
@@ -62,7 +63,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { model } = await params;
   const details = models[model];
-  return details ? { title: details.title, description: details.summary } : {};
+  return details
+    ? buildPageMetadata({
+        title: details.title,
+        description: details.summary,
+        path: `/models/${model}`,
+      })
+    : {};
 }
 
 export default async function BusinessModelPage({ params }) {
