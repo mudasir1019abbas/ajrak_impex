@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  devIndicators:false,
-  cacheComponents: true,
-  partialPrefetching: true,
-  reactCompiler: true,
+  // Required for Hostinger Node.js hosting — produces a self-contained
+  // .next/standalone output the server can start with `node server.js`.
+  output: "standalone",
+
   images: {
     remotePatterns: [
       {
@@ -13,14 +13,9 @@ const nextConfig = {
       },
     ],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+
+  // turbopack config is dev-only; it has no effect during `next build`
+  // and is omitted here to keep the production config clean.
 };
 
 export default nextConfig;
