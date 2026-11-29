@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.13",
     "mysql2": "^3.11.0",
