@@ -24,114 +24,19 @@ const teamSections = [
       "The core leadership and statutory nominee guiding company vision, governance, and global partnerships.",
     members: [
       {
-        name: "Zulfiqar Ali Shah",
+        name: "Adv. Bukhari Zulfiqar Shah",
         role: "Founder and Director",
         avatar: "/images/illustrations/director-avatar.svg",
-        avatarAlt: "Monogram avatar for Zulfiqar Ali Shah",
+        avatarAlt: "Monogram avatar for Adv. Bukhari Zulfiqar Shah",
         details: [
           "Sole director and shareholder.",
           "Oversees company operations, trade, supplier and buyer relationships, and business management.",
         ],
       },
-      {
-        name: "Ms. Sindhu Abbasi",
-        role: "Company Nominee",
-        avatar: "/images/illustrations/nominee-avatar.svg",
-        avatarAlt: "Monogram avatar for Ms. Sindhu Abbasi",
-        details: [
-          "Nominee of the single-member company, as required under Pakistan's company law.",
-        ],
-      },
+    
     ],
-  },
-  {
-    id: "sales-team",
-    eyebrow: "Commercial & Sourcing",
-    title: "Trade & Sales Team",
-    subtitle:
-      "Specialists managing international sourcing, supplier vetting, and buyer relations across global markets.",
-    members: [
-      {
-        name: "To be announced",
-        role: "Import & Export Operations Lead",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Manages cross-border freight logistics, customs clearance, and supplier coordination.",
-          "Oversees quality inspection across core product categories.",
-        ],
-      },
-      {
-        name: "To be announced",
-        role: "B2B Sales & Client Relations Manager",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Handles international buyer inquiries, custom sourcing requests, and order fulfillment.",
-          "Supports new investors and trade partners with onboarding.",
-        ],
-      },
-    ],
-  },
-  {
-    id: "consultancy-team",
-    eyebrow: "Advisory & Governance",
-    title: "Consultancy & Legal Team",
-    subtitle:
-      "Advisors ensuring regulatory compliance, business registration, and smooth trade documentation.",
-    members: [
-      {
-        name: "To be announced",
-        role: "Corporate & Legal Advisor",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Oversees SECP/FBR compliance, trade licensing, and contract verification.",
-          "Advises on single-member company governance and statutory filings.",
-        ],
-      },
-      {
-        name: "To be announced",
-        role: "Foreign Trade Consultant",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Guides young professionals and investors through international market entry.",
-          "Advises on import compliance.",
-        ],
-      },
-    ],
-    legalCallout: true,
-  },
-  {
-    id: "it-team",
-    eyebrow: "Technology",
-    title: "IT & Digital Systems Team",
-    subtitle:
-      "Building and maintaining our digital trade platform, client portals, and data infrastructure.",
-    members: [
-      {
-        name: "To be announced",
-        role: "Full-Stack Web Developer / IT Lead",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Develops and maintains the Ajrak Impex web platform, authentication flows, and system security.",
-          "Manages digital infrastructure and internal trade tools.",
-        ],
-      },
-      {
-        name: "To be announced",
-        role: "Digital Catalog & Product Specialist",
-        avatar: placeholderAvatar,
-        avatarAlt: placeholderAvatarAlt,
-        details: [
-          "Manages online product catalogs and technical listings.",
-          "Supports digital outreach channels.",
-        ],
-      },
-    ],
-  },
+  }
+ 
 ];
 
 function TeamMemberCard({ member, index }) {

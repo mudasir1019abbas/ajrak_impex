@@ -22,13 +22,7 @@ export const navItems = [
   },
   { label: "Products", to: "/products" },
   { label: "How We Work", to: "/how-we-work" },
-  {
-    label: "Resources",
-    to: "/news",
-    children: [
-      { label: "News & Update", to: "/news" },
-    ],
-  },
+  { label: "Update", to: "/news" },
   { label: "Contact Us", to: "/contact" },
 ];
 
