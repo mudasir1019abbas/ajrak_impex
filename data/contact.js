@@ -4,6 +4,6 @@ export const contactInfo = {
   headOffice: "Gulshan-e-Hadeed Phase 2, Bin Qasim Town Road, Karachi",
   branchOffice: "Beside A-Zee Foods, Mirwah Canal Road,Khairpur Mirs",
   phones: ["+92-300-5310821"],
-  emails: ["ajrakimpex@gmail.com"],
+  emails: ["info@ajrakimpex.com"],
 };
 

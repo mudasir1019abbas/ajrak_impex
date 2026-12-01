@@ -3,7 +3,7 @@ import { getSessionUserId } from "@/lib/session";
 import { fail, json, readJson, serverError, tooMany } from "@/lib/http";
 import { rateLimit } from "@/lib/rateLimit";
 import { validateContact } from "@/lib/validators";
-import { createInquiryMessage } from "@/models/InquiryMessage";
+import { createContactMessage } from "@/models/ContactMessage";
 import { parseUserId } from "@/models/User";
 
 export async function POST(request) {
@@ -18,11 +18,9 @@ export async function POST(request) {
 
   try {
     await connectDB();
-
-    // Link the message to the account when the sender is logged in
     const userId = parseUserId(await getSessionUserId());
 
-    await createInquiryMessage({
+    await createContactMessage({
       name: body.name.trim(),
       email:
         typeof body.email === "string" && body.email.trim()

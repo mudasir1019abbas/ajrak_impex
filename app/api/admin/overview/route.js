@@ -2,7 +2,6 @@ import { connection } from "next/server";
 import { connectDB } from "@/lib/db";
 import { json, serverError } from "@/lib/http";
 import { requireAdminApi } from "@/lib/adminApi";
-import { getAdminInquiryStats } from "@/models/InquiryMessage";
 import { getUserCount } from "@/models/User";
 
 export async function GET() {
@@ -12,18 +11,11 @@ export async function GET() {
     if (denied) return denied;
     await connectDB();
 
-    const [users, inquiries] = await Promise.all([
-      getUserCount(),
-      getAdminInquiryStats(),
-    ]);
+    const users = await getUserCount();
 
     return json({
       overview: {
         users,
-        inquiries: inquiries.total,
-        newInquiries: inquiries.new,
-        inReviewInquiries: inquiries.read,
-        repliedInquiries: inquiries.replied,
       },
     });
   } catch (err) {

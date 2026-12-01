@@ -4,10 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { Button, Field } from "@/components/UI";
-import {
-  GENERAL_CONTACT_SUBJECTS,
-  validateContact,
-} from "@/lib/validators";
+import { GENERAL_CONTACT_SUBJECTS, validateContact } from "@/lib/validators";
 
 const initialValues = {
   name: "",
@@ -82,8 +79,7 @@ export default function ContactForm() {
       >
         <h2 className="text-xl font-extrabold text-navy-800">Send Us a Message</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Send product questions, partnership notes, trade requirements,
-          or office enquiries here.
+          Send product questions, partnership notes, trade requirements, or office enquiries here.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -149,9 +145,7 @@ export default function ContactForm() {
                 required
               >
                 {GENERAL_CONTACT_SUBJECTS.map((subject) => (
-                  <option key={subject} value={subject}>
-                    {subject}
-                  </option>
+                  <option key={subject} value={subject}>{subject}</option>
                 ))}
               </select>
             )}
@@ -176,18 +170,9 @@ export default function ContactForm() {
 
         <p className="mt-4 text-xs leading-5 text-slate-500">
           By sending this message, you acknowledge our{" "}
-          <Link href="/legal#terms" className="underline hover:text-maroon-700">
-            Terms
-          </Link>
-          ,{" "}
-          <Link href="/legal#privacy" className="underline hover:text-maroon-700">
-            Privacy Policy
-          </Link>
-          , and{" "}
-          <Link href="/legal#risk" className="underline hover:text-maroon-700">
-            Risk Disclaimer
-          </Link>
-          .
+          <Link href="/legal#terms" className="underline hover:text-maroon-700">Terms</Link>,{" "}
+          <Link href="/legal#privacy" className="underline hover:text-maroon-700">Privacy Policy</Link>, and{" "}
+          <Link href="/legal#risk" className="underline hover:text-maroon-700">Risk Disclaimer</Link>.
         </p>
 
         {feedback && (

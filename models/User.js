@@ -49,12 +49,9 @@ export async function getAdminUserPage({ search, limit, offset }) {
     params
   );
   const rows = await query(
-    `SELECT u.id, u.name, u.email, u.created_at AS createdAt,
-            COUNT(i.id) AS inquiryCount
+    `SELECT u.id, u.name, u.email, u.created_at AS createdAt
        FROM users u
-       LEFT JOIN inquiries i ON i.user_id = u.id
        ${where}
-      GROUP BY u.id, u.name, u.email, u.created_at
       ORDER BY u.created_at DESC, u.id DESC
       LIMIT ? OFFSET ?`,
     [...params, limit, offset]
@@ -67,7 +64,6 @@ export async function getAdminUserPage({ search, limit, offset }) {
       name: row.name,
       email: row.email,
       createdAt: row.createdAt,
-      inquiryCount: Number(row.inquiryCount),
     })),
   };
 }

@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Contact Us",
   description:
-    "Contact Ajrak Impex International with general questions, partnership notes, or office inquiries.",
+    "Contact Ajrak Impex International for general questions, partnership notes, or office information.",
   path: "/contact",
 });
 

@@ -73,7 +73,7 @@ export default function About() {
             </h2>
             <span className="mt-3 block h-1 w-14 rounded bg-maroon-700" />
             <p className="mt-4 leading-7 text-slate-600">
-              Ajrak Impex International facilitates business services through a professional network of relevant service providers. We organise the initial inquiry, clarify the customer&apos;s requirements, and coordinate the appropriate next step.
+              Ajrak Impex International facilitates business services through a professional network of relevant service providers. We clarify customer requirements and coordinate the appropriate next step.
             </p>
             <p className="mt-3 text-sm leading-6 text-slate-500">
               Specific partners and qualifications are assessed for each requirement. The platform does not represent partnerships or credentials that have not been separately confirmed.
