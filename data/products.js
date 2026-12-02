@@ -1,6 +1,6 @@
 const image = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=85`;
 
-const productCategories = [
+const rawProductCategories = [
   {
     slug: "machinery",
     title: "Machinery",
@@ -157,10 +157,43 @@ const productCategories = [
       { title: "Industrial Auxiliaries", image: image("1576091160399-112ba8d25d1d"), alt: "Industrial laboratory supplies" },
     ],
   },
-].map((category) => ({
+];
+
+const toSlug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const productCategories = rawProductCategories.map((category) => ({
   ...category,
+  products: category.products.map((product) => ({
+    ...product,
+    slug: product.slug || toSlug(product.title),
+  })),
   image: category.products[0].image,
   alt: category.products[0].alt,
 }));
+
+export function getCategoryBySlug(slug) {
+  return productCategories.find((item) => item.slug === slug);
+}
+
+export function getProductBySlugs(categorySlug, productSlug) {
+  const category = getCategoryBySlug(categorySlug);
+  if (!category) return null;
+  const product = category.products.find((item) => item.slug === productSlug);
+  return product ? { category, product } : null;
+}
+
+export function getAllProductParams() {
+  return productCategories.flatMap((category) =>
+    category.products.map((product) => ({
+      category: category.slug,
+      product: product.slug,
+    }))
+  );
+}
 
 export default productCategories;

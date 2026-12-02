@@ -58,8 +58,8 @@ export default function ProductCatalog({ categories }) {
         {products.map((product, index) => (
           <Reveal key={`${product.category}-${product.title}`} delay={(index % 5) * 50} direction="zoom" className="min-w-0">
             <Link
-              href={`/products/${product.categorySlug}`}
-              aria-label={`View ${product.category} category: ${product.title}`}
+              href={`/products/${product.categorySlug}/${product.slug}`}
+              aria-label={`View ${product.title} in ${product.category}`}
               className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
@@ -80,7 +80,7 @@ export default function ProductCatalog({ categories }) {
                   {product.categoryDescription}
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-maroon-700 transition group-hover:text-maroon-800">
-                  View category details <Arrow className="h-3 w-3" />
+                  View product details <Arrow className="h-3 w-3" />
                 </span>
               </div>
             </Link>

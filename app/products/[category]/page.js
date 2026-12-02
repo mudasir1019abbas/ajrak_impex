@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageBox from "@/components/ImageBox";
 import Reveal from "@/components/Reveal";
@@ -6,14 +7,6 @@ import { Button, PageHero, SectionTitle } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
 import productCategories from "@/data/products";
 import { buildPageMetadata, getSiteUrl } from "@/lib/seo";
-
-const tradeSteps = [
-  ["Contact", "Share the product, specifications, quantity, and destination."],
-  ["Quotation", "Review sourcing options, pricing, lead time, and applicable terms."],
-  ["Order", "Confirm the order and responsibilities in writing before proceeding."],
-  ["Shipping", "Coordinate freight and prepare the required trade documentation."],
-  ["Delivery", "Coordinate customs-clearance steps and delivery arrangements."],
-];
 
 export function generateStaticParams() {
   return productCategories.map(({ slug }) => ({ category: slug }));
@@ -119,9 +112,10 @@ export default async function ProductCategoryPage({ params }) {
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {category.products.map((product) => (
-              <article
-                key={product.title}
-                className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200"
+              <Link
+                key={product.slug}
+                href={`/products/${category.slug}/${product.slug}`}
+                className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                   <ImageBox
@@ -129,13 +123,16 @@ export default async function ProductCategoryPage({ params }) {
                     alt={product.alt}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     fill
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="min-h-14 px-4 py-4 font-bold leading-6 text-navy-800">
-                  {product.title}
-                </h3>
-              </article>
+                <div className="flex flex-1 items-center justify-between gap-2 px-4 py-4">
+                  <h3 className="font-bold leading-6 text-navy-800 transition-colors group-hover:text-maroon-700">
+                    {product.title}
+                  </h3>
+                  <Arrow className="h-4 w-4 shrink-0 text-maroon-700 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -169,33 +166,6 @@ export default async function ProductCategoryPage({ params }) {
               ))}
             </ul>
           </article>
-        </div>
-      </section>
-
-      <section className="ajrak-pattern py-12 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            eyebrow="How it works"
-            title="From contact to delivery"
-            subtitle="A clear five-step process keeps product requirements, costs, and responsibilities aligned."
-          />
-          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {tradeSteps.map(([title, description], index) => (
-              <li key={title} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-                <p className="text-xs font-bold uppercase tracking-wider text-maroon-700">
-                  Step {index + 1}
-                </p>
-                <h3 className="mt-2 font-bold text-navy-800">{title}</h3>
-                <p className="mt-1 text-sm leading-5 text-slate-600">{description}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={contactHref}>
-              Ask About {category.title} <Arrow className="h-4 w-4" />
-            </Button>
-            <Button href="/products" variant="outline">Browse All Categories</Button>
-          </div>
         </div>
       </section>
     </>

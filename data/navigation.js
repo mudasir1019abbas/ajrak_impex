@@ -22,7 +22,15 @@ export const navItems = [
   },
   { label: "Products", to: "/products" },
   { label: "How We Work", to: "/how-we-work" },
-  { label: "Update", to: "/news" },
+  { 
+    label: "Blog|News",
+    to: "/news",
+    children:[
+      {label:"Blogs", to:"/blogs"},
+      {label:"News", to:"/news"},
+    ]
+
+   },
   { label: "Contact Us", to: "/contact" },
 ];
 
@@ -34,6 +42,7 @@ export const footerSitemap = [
   { label: "Our Services", to: "/services" },
   { label: "Global Trade", to: "/global-trade" },
   { label: "Partner Network", to: "/about#partner-network" },
+  { label: "Blogs", to: "/blogs" },
   { label: "News", to: "/news" },
   { label: "Contact Us", to: "/contact" },
 ];
