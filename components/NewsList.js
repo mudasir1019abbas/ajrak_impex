@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Arrow } from "@/components/Icons";
+import ShareButton from "@/components/ShareButton";
 
 // `articles` are summaries (slug, title, date, tag, text) passed from the server page.
 export default function NewsList({ articles: newsArticles }) {
@@ -36,11 +37,18 @@ export default function NewsList({ articles: newsArticles }) {
                       </Link>
                     </h2>
                     <p className="mt-4 max-w-3xl text-lg leading-7 text-slate-600">{newsArticles[0].text}</p>
-                    <Link href={`/news/${newsArticles[0].slug}`}
-                      className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-maroon-700 transition-all hover:gap-3"
-                    >
-                      Read the story <Arrow className="h-4 w-4" />
-                    </Link>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                      <Link href={`/news/${newsArticles[0].slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-maroon-700 transition-all hover:gap-3"
+                      >
+                        Read the story <Arrow className="h-4 w-4" />
+                      </Link>
+                      <ShareButton
+                        path={`/news/${newsArticles[0].slug}`}
+                        title={newsArticles[0].title}
+                        description={newsArticles[0].text}
+                      />
+                    </div>
                   </article>
                 )}
 
@@ -55,6 +63,19 @@ export default function NewsList({ articles: newsArticles }) {
                         <Link href={`/news/${p.slug}`}>{p.title}</Link>
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-slate-600">{p.text}</p>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <Link
+                          href={`/news/${p.slug}`}
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-maroon-700 transition-all hover:gap-3"
+                        >
+                          Read the story <Arrow className="h-4 w-4" />
+                        </Link>
+                        <ShareButton
+                          path={`/news/${p.slug}`}
+                          title={p.title}
+                          description={p.text}
+                        />
+                      </div>
                     </article>
                   ))}
                 </div>

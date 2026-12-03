@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Arrow } from "@/components/Icons";
+import ShareButton from "@/components/ShareButton";
 
 export default function BlogList({ posts }) {
   return (
@@ -56,13 +57,18 @@ export default function BlogList({ posts }) {
                   {post.subtitle}
                 </p>
 
-                <div className="mt-6 border-t border-slate-100 pt-4">
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <Link
                     href={`/blogs/${post.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-maroon-700 transition-all hover:gap-3"
                   >
                     Read more <Arrow className="h-4 w-4" />
                   </Link>
+                  <ShareButton
+                    path={`/blogs/${post.slug}`}
+                    title={post.title}
+                    description={post.subtitle}
+                  />
                 </div>
               </div>
             </article>

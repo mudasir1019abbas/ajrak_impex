@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
 import { PageHero } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
+import ShareButton from "@/components/ShareButton";
 import { blogPosts, getBlogBySlug } from "@/data/blogs";
-import { SITE_NAME, buildPageMetadata, getSiteUrl } from "@/lib/seo";
+import { SITE_NAME, buildArticleMetadata, getSiteUrl } from "@/lib/seo";
 
 export const ensureStatic = "navigation";
 
@@ -18,13 +19,14 @@ export async function generateMetadata({ params }) {
   const post = getBlogBySlug(slug);
   if (!post) return {};
 
-  const leadImage = post.bannerImage || post.cardImage;
-  return buildPageMetadata({
+  const leadImage = post.cardImage || post.bannerImage || post.featureImage;
+  return buildArticleMetadata({
     title: post.title,
     description: post.subtitle,
     path: `/blogs/${post.slug}`,
-    type: "article",
-    ...(leadImage ? { image: leadImage.src, imageAlt: leadImage.alt } : {}),
+    image: leadImage?.src,
+    imageAlt: leadImage?.alt,
+    publishedTime: post.publishedAt,
   });
 }
 
@@ -175,6 +177,12 @@ export default async function BlogPostPage({ params }) {
                   <span className="text-slate-500">{post.readTime}</span>
                 </>
               )}
+              <ShareButton
+                path={`/blogs/${post.slug}`}
+                title={post.title}
+                description={post.subtitle}
+                variant="detail"
+              />
             </div>
           </div>
 
@@ -388,8 +396,14 @@ export default async function BlogPostPage({ params }) {
           </section>
 
          
-          <div className="mt-10 border-t border-slate-100 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
             <BackToBlogsLink />
+            <ShareButton
+              path={`/blogs/${post.slug}`}
+              title={post.title}
+              description={post.subtitle}
+              variant="detail"
+            />
           </div>
         </div>
       </article>

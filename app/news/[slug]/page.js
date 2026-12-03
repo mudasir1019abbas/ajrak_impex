@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
 import { PageHero } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
+import ShareButton from "@/components/ShareButton";
 import { newsArticles } from "../page";
-import { SITE_NAME, buildPageMetadata, getSiteUrl } from "@/lib/seo";
+import { SITE_NAME, buildArticleMetadata, getSiteUrl } from "@/lib/seo";
 // Every valid URL is known at build time. Unknown URLs must render fully before the
 // response is sent, so they return a real 404 status (not a 200 "soft 404").
 export const ensureStatic = "navigation";
@@ -20,13 +21,13 @@ export async function generateMetadata({ params }) {
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) return {};
 
-  const leadImage = article.images?.[0];
-  return buildPageMetadata({
+  const leadImage = article.image || article.images?.[0];
+  return buildArticleMetadata({
     title: article.title,
     description: article.text,
     path: `/news/${article.slug}`,
-    type: "article",
-    ...(leadImage ? { image: leadImage.src, imageAlt: leadImage.alt } : {}),
+    image: leadImage?.src,
+    imageAlt: leadImage?.alt,
   });
 }
 
@@ -68,8 +69,16 @@ export default async function NewsArticlePage({ params }) {
       <article className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
-            <span className="rounded-full bg-maroon-50 px-3 py-1 text-sm font-semibold text-maroon-700">{article.tag}</span>
-            <time className="text-sm text-slate-500">{article.date}</time>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-maroon-50 px-3 py-1 text-sm font-semibold text-maroon-700">{article.tag}</span>
+              <time className="text-sm text-slate-500">{article.date}</time>
+            </div>
+            <ShareButton
+              path={`/news/${article.slug}`}
+              title={article.title}
+              description={article.text}
+              variant="detail"
+            />
           </div>
 
           <div className="space-y-8">
@@ -107,13 +116,21 @@ export default async function NewsArticlePage({ params }) {
             ))}
           </div>
 
-          <Link
-            href="/news"
-            className="mt-10 inline-flex items-center gap-2 font-semibold text-maroon-700 transition hover:gap-3"
-          >
-            <Arrow className="h-4 w-4 rotate-180" />
-            Back to all articles
-          </Link>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-2 font-semibold text-maroon-700 transition hover:gap-3"
+            >
+              <Arrow className="h-4 w-4 rotate-180" />
+              Back to all articles
+            </Link>
+            <ShareButton
+              path={`/news/${article.slug}`}
+              title={article.title}
+              description={article.text}
+              variant="detail"
+            />
+          </div>
         </div>
       </article>
     </>
