@@ -42,3 +42,8 @@ next-env.d.ts
 
 # keep the template
 !.env.example
+
+# Keep existing docs ignored except the bilingual blog support guide.
+!docs/
+docs/*
+!docs/bilingual-blog-support.md

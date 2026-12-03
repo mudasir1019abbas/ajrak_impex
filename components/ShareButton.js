@@ -34,6 +34,7 @@ export default function ShareButton({
   description = "",
   variant = "card",
   className = "",
+  labels,
 }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
@@ -95,7 +96,11 @@ export default function ShareButton({
       <button
         type="button"
         onClick={handleShare}
-        aria-label={copied ? `Link copied for ${title}` : `Share ${title}`}
+        aria-label={
+          copied
+            ? `${labels?.copied || "Link copied!"} ${title}`
+            : `${labels?.share || "Share"} ${title}`
+        }
         className={`inline-flex cursor-pointer items-center rounded-full border font-semibold transition ${sizeClasses} ${stateClasses}`}
       >
         {copied ? (
@@ -103,10 +108,10 @@ export default function ShareButton({
         ) : (
           <Share className={variant === "detail" ? "h-4 w-4" : "h-3.5 w-3.5"} />
         )}
-        <span>{copied ? "Link copied!" : "Share"}</span>
+        <span>{copied ? labels?.copied || "Link copied!" : labels?.share || "Share"}</span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? "Article link copied to clipboard." : ""}
+        {copied ? labels?.status || "Article link copied to clipboard." : ""}
       </span>
     </span>
   );

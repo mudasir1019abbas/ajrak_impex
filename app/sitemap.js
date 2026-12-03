@@ -64,15 +64,17 @@ export default function sitemap() {
     };
   });
 
-  const blogEntries = blogPosts.map((post) => {
-    const parsed = Date.parse(post.publishedAt || post.date);
-    return {
-      url: `${siteUrl}/blogs/${post.slug}`,
-      lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    };
-  });
+  const blogEntries = blogPosts
+    .filter((post) => post.status === "published")
+    .flatMap((post) => {
+      const parsed = Date.parse(post.publishedAt || post.date);
+      return ["en", "ur"].map((language) => ({
+        url: `${siteUrl}/${language}/blog/${post.slug}`,
+        lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }));
+    });
 
   const productItemEntries = productCategories.flatMap((category) =>
     category.products.map((product) => ({

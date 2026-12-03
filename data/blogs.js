@@ -1,4 +1,4 @@
-export const blogPosts = [
+const sourceBlogPosts = [
   {
     slug: "from-khairpurs-palms-to-pure-date-syrup",
     tag: "Value Addition",
@@ -189,6 +189,257 @@ export const blogPosts = [
   },
 ];
 
+const localizedContentFields = [
+  "introSections",
+  "khairpurStats",
+  "provinceProduction",
+  "khairpurShareDonuts",
+  "khairpurNote",
+  "varieties",
+  "varietiesNote",
+  "exportsIntro",
+  "exportStats",
+  "exportSplitDonut",
+  "productionVsExports",
+  "exportsNote",
+  "destinations",
+  "destinationsIntro",
+  "challenges",
+  "opportunities",
+  "valueAdditionSummary",
+  "processSteps",
+  "culinaryText",
+  "marketText",
+  "labelConcept",
+];
+
+const urduContent = {
+  introSections: [
+    {
+      heading: "کھجوریں، اور خیرپور ہی کیوں؟",
+      paragraphs: [
+        "نیشنل ہائی وے پر خیرپور میرس کی طرف سفر کریں تو دور تک کھجور کے درخت دکھائی دیتے ہیں۔ یہ ضلع پاکستان کی کھجور کی صنعت کا مرکز ہے، جبکہ پاکستان دنیا میں کھجور پیدا کرنے والے بڑے ممالک میں شمار ہوتا ہے اور عالمی پیداوار کا تقریباً 7 فیصد پیدا کرتا ہے۔",
+        "اس کے باوجود خیرپور کی زیادہ تر فصل تازہ یا خشک چھوہارے کی صورت میں فروخت ہوتی ہے۔ کھجور کو شیرے جیسی زیادہ قدر والی مصنوعات میں بدلنے سے کاشت کار، پراسیسر اور برآمد کنندگان ہر ٹن سے زیادہ آمدنی حاصل کر سکتے ہیں۔",
+      ],
+    },
+  ],
+  khairpurStats: [
+    { value: "0.54-0.65 M t", label: "پاکستان میں کھجور کی سالانہ تخمینی پیداوار" },
+    { value: "0.2-0.30 M t", label: "سندھ کی سالانہ پیداوار" },
+    { value: "~85%", label: "سندھ کی پیداوار میں خیرپور کا حصہ" },
+    { value: "≈ 240-255 K t", label: "خیرپور کی تخمینی پیداوار (ہمارا حساب)" },
+    { value: "33,000+ ha", label: "خیرپور میں کھجور کے باغات کا رقبہ" },
+  ],
+  provinceProduction: [
+    { name: "سندھ", value: "0.28", width: 100 },
+    { name: "بلوچستان", value: "0.175", width: 62 },
+    { name: "خیبر پختونخوا", value: "0.05", width: 18 },
+    { name: "پنجاب", value: "0.039", width: 14 },
+  ],
+  khairpurShareDonuts: [
+    {
+      title: "سندھ میں خیرپور کا حصہ",
+      percent: 85,
+      display: "85%",
+      primaryLabel: "خیرپور",
+      secondaryLabel: "باقی سندھ",
+    },
+    {
+      title: "خیرپور کی کھجوروں میں اصیل کا حصہ",
+      percent: 90,
+      display: "~90%",
+      primaryLabel: "اصیل",
+      secondaryLabel: "دیگر اقسام",
+      footnote: "رپورٹ شدہ حد: 85-95%",
+    },
+  ],
+  khairpurNote:
+    "ذرائع: ڈان کی رپورٹ، جس میں پاکستان زرعی تحقیقاتی کونسل اور کاشت کاروں کے حوالے شامل ہیں؛ صوبوں کے لحاظ سے تقسیم ایک پرانا شائع شدہ تخمینہ ہے۔ خیرپور کی مقدار سندھ کی حد کے 85 فیصد کے حساب سے نکالی گئی ہے۔ موسم سے پیداوار میں فرق آتا ہے؛ 2023 کی شدید مون سون بارشوں نے ایک کاشت کار کی متوقع فصل نمایاں طور پر کم کر دی۔ تمام اعداد و شمار تخمینی ہیں۔",
+  varieties: [
+    {
+      name: "اصیل",
+      character: "چمک دار گہری بھوری اور بہت میٹھی؛ خیرپور کی غالب قسم، جس کا حصہ 85-95% بتایا جاتا ہے",
+      bestUse: "چھوہارا، شیرہ، پیسٹ، بیکری",
+    },
+    {
+      name: "کربلین",
+      character: "دوسری اہم تجارتی قسم",
+      bestUse: "کھانے کی کھجور، پراسیسنگ",
+    },
+    {
+      name: "ڈھکی",
+      character: "بڑی، لمبی اور نرم، چھوٹی گٹھلی؛ مقبولیت میں اضافہ",
+      bestUse: "اعلیٰ معیار کی تازہ کھجور اور چھوہارا",
+    },
+    {
+      name: "فصلی · کپرو",
+      character: "مقامی اقسام، کم مقدار میں پیدا ہوتی ہیں",
+      bestUse: "مقامی منڈی، پراسیسنگ",
+    },
+    {
+      name: "بیگم جنگی · مظافتی",
+      character: "بلوچستان کی پسندیدہ اقسام",
+      bestUse: "کھانے کی کھجور",
+    },
+    {
+      name: "مجدول · عنبرہ · عجوہ",
+      character: "نئی غیر ملکی اقسام جو سندھ میں متعارف ہو رہی ہیں",
+      bestUse: "اعلیٰ معیار کی تازہ کھجور اور تحائف",
+    },
+  ],
+  varietiesNote:
+    "رپورٹس کے مطابق اصیل میں تقریباً 65 فیصد شکر ہوتی ہے، اسی لیے یہ شیرے اور بیکری مصنوعات کے لیے موزوں ہے۔",
+  exportsIntro:
+    "پاکستان جتنی کھجور پیدا کرتا ہے، اس سے کم بیرونِ ملک فروخت کرتا ہے۔ حالیہ سرکاری اعداد و شمار کے مطابق سالانہ تقریباً 125,000 ٹن کھجور برآمد ہوتی ہے، جس کی مالیت تقریباً 50 ملین امریکی ڈالر ہے۔ اس کا زیادہ تر حصہ خشک کھجور ہے جو ایک بڑے خریدار، متحدہ عرب امارات، کو بھیجی جاتی ہے۔",
+  exportStats: [
+    { value: "125,000 t", label: "سالانہ برآمد ہونے والی کھجور" },
+    { value: "≈ US$50 M", label: "کل سالانہ برآمدی مالیت" },
+    { value: "US$35 M", label: "خشک کھجور، زیادہ تر متحدہ عرب امارات" },
+    { value: "≈ US$400/t", label: "اوسط برآمدی قیمت (ہمارا حساب)" },
+    { value: "≈ 1 in 5", label: "برآمد ہونے والی پیداوار کا تناسب (ہمارا حساب)" },
+  ],
+  exportSplitDonut: {
+    title: "برآمدی مالیت کی تقسیم",
+    percent: 70,
+    display: "70%",
+    primaryLabel: "خشک ≈ $35 M",
+    secondaryLabel: "دیگر ≈ $15 M",
+  },
+  productionVsExports: [
+    { name: "پیداوار", value: "~600 K", width: 100 },
+    { name: "برآمد", value: "125 K", width: 21 },
+  ],
+  exportsNote:
+    "“دیگر اقسام” سے مراد خشک کھجور کے بعد باقی مقدار ہے، جس میں تازہ کھجور اور پراسیس شدہ مصنوعات شامل ہیں۔ ذرائع: متحدہ عرب امارات میں پاکستان کے سفیر (عرب نیوز، اپریل 2025)؛ وزارتِ قومی غذائی تحفظ کے بیانات (اکتوبر 2025)؛ دی ایکسپریس ٹریبیون۔ سال اور ماخذ کے لحاظ سے درست اعداد مختلف ہو سکتے ہیں۔",
+  destinations: [
+    "🇦🇪 متحدہ عرب امارات",
+    "🇬🇧 برطانیہ",
+    "🇩🇪 جرمنی",
+    "🇦🇺 آسٹریلیا",
+    "🇹🇷 ترکیہ",
+  ],
+  destinationsIntro:
+    "متحدہ عرب امارات سب سے بڑی منڈی ہے۔ حکام نے برطانیہ، جرمنی، آسٹریلیا اور ترکیہ کو دیگر اہم مقامات بتایا ہے، جو ظاہر کرتا ہے کہ تجارت اب بھی چند منڈیوں تک محدود ہے۔",
+  challenges: [
+    "ایک بڑی برآمدی منڈی پر انحصار",
+    "مصنوعات میں قدر کا کم اضافہ",
+    "معیار اور صحت و صفائی کے ضوابط (SPS) کی پابندی",
+    "فصل کے بعد ضیاع، پیکجنگ اور کولڈ چین کی کمی",
+  ],
+  opportunities: [
+    "نئے پراسیسنگ پلانٹس، بشمول پاکستان اور متحدہ عرب امارات کا مجوزہ تعاون",
+    "شیرہ، پیسٹ، پاؤڈر اور اسنیکس جیسی زیادہ قیمت پر فروخت ہونے والی مصنوعات",
+    "نئی منڈیوں کے لیے برانڈڈ، خوردہ فروخت کے لیے تیار پیک",
+    "قدرتی مٹھاس کی بڑھتی ہوئی طلب",
+  ],
+  valueAdditionSummary:
+    "اسی لیے عجرک امپیکس مصنوعات میں قدر بڑھانے پر توجہ دے رہا ہے: خشک پھل کے طور پر برآمد کیے گئے ایک ٹن کھجور سے اتنی آمدنی نہیں ہوتی جتنی اسی مقدار کو برانڈڈ شیرے یا دوسری تیار مصنوعات کی شکل میں فروخت کرنے سے ہو سکتی ہے۔",
+  processSteps: [
+    {
+      title: "انتخاب اور صفائی۔",
+      description: "صاف اور اچھی اصیل کھجوریں چن کر دھوئی جاتی ہیں۔",
+    },
+    {
+      title: "رس نکالنا۔",
+      description: "کھجوروں کو پانی میں بھگو کر ہلکی آنچ پر گرم کیا جاتا ہے تاکہ مٹھاس اور ذائقہ پانی میں شامل ہو جائیں۔",
+    },
+    {
+      title: "چھاننا۔",
+      description: "چھلکے اور گٹھلیاں الگ کرنے کے لیے آمیزے کو چھانا جاتا ہے۔",
+    },
+    {
+      title: "گاڑھا کرنا۔",
+      description: "رس کو آہستہ آہستہ پکایا جاتا ہے، یہاں تک کہ گاڑھا، گہرا اور کیریمل جیسا شیرہ بن جائے۔",
+    },
+    {
+      title: "بوتل بھرنا اور بند کرنا۔",
+      description: "شیرے کو صاف بوتلوں میں گرم حالت میں بھر کر لیبل لگایا اور ترسیل کے لیے پیک کیا جاتا ہے۔",
+    },
+  ],
+  culinaryText:
+    "اسے دہی، پین کیکس اور دلیے پر ڈالیں، اسموتھی اور کافی میں ملائیں، بیکنگ، میرینیڈ اور ساس میں استعمال کریں، یا ترکیبوں میں سفید چینی کی جگہ آزمائیں۔ اس کا گہرا کیریمل ذائقہ مشرقِ وسطیٰ کے کھانوں میں مقبول ہے اور دنیا بھر میں قدرتی غذا کے خریداروں کی دلچسپی بڑھ رہی ہے۔",
+  marketText:
+    "کھجور کا شیرہ دنیا بھر میں ایک جزو پر مشتمل قدرتی مٹھاس کے طور پر جگہ بنا رہا ہے۔ مضبوط برانڈنگ اور برآمد کے لیے تیار پیکجنگ خیرپور کی اصیل کھجور کو مقامی اور بین الاقوامی خوردہ منڈیوں میں نمایاں کرتی ہے۔",
+  labelConcept: {
+    text: "یہ اس بات کا ابتدائی تصور ہے کہ عجرک امپیکس کا کھجور کا شیرہ دکان میں کیسا دکھائی دے سکتا ہے: صاف ستھرے لیبل پر عجرک طرز کا نشان، جس میں خیرپور کی اصیل کھجور نمایاں ہے۔",
+    note: "صرف نمونے کے لیے۔ مصنوعات کا نام، سائز اور ڈیزائن عارضی ہیں۔",
+  },
+  bannerCaption:
+    "خیرپور کے کھجور کے باغات سے تیار شدہ مصنوعات تک: پوری کھجور، کھجور کا شہد، شیرہ، پیسٹ اور پاؤڈر۔",
+  featureCaption:
+    "عجرک امپیکس انٹرنیشنل کھجور کے شیرے کا تصور — خیرپور کی خالص قدرتی اصیل کھجور کا دہی پر استعمال۔",
+  bannerAlt: "خیرپور کی کھجوریں اور ان سے تیار کردہ مصنوعات",
+  featureAlt: "خیرپور کی اصیل کھجور کے ساتھ کھجور کے شیرے کی بوتل",
+};
+
+const urduUi = {
+  back: "تمام بلاگز پر واپس",
+  readMore: "مزید پڑھیں",
+  share: "شیئر کریں",
+  copied: "لنک کاپی ہو گیا!",
+  status: "مضمون کا لنک کلپ بورڈ میں کاپی ہو گیا۔",
+  language: "زبان",
+  english: "English",
+  urdu: "اردو",
+  khairpurAtAGlance: "خیرپور ایک نظر میں",
+  dateVarieties: "خیرپور کی کھجور کی اقسام",
+  variety: "قسم",
+  character: "خصوصیات",
+  bestUse: "بہترین استعمال",
+  dateExports: "پاکستان کی کھجور کی برآمدات",
+  productionByProvince: "پاکستان میں صوبے کے لحاظ سے کھجور کی پیداوار (ملین ٹن)",
+  exportProductionNote: "پیداوار 0.54–0.65 ملین ٹن کی حد کے درمیانی تخمینے پر دکھائی گئی ہے",
+  productionVsExports: "پیداوار بمقابلہ برآمد (ٹن)",
+  mainDestinations: "اہم منڈیاں",
+  challenges: "چیلنجز",
+  opportunities: "مواقع",
+  syrupProcess: "کھجور کا شیرہ کیسے بنتا ہے",
+  syrupUses: "کھجور کا شیرہ کہاں استعمال ہوتا ہے",
+  syrupMarket: "منڈی میں کھجور کا شیرہ",
+  minRead: "منٹ مطالعہ",
+};
+
+export const blogPosts = sourceBlogPosts.map((post) => ({
+  ...post,
+  category: post.tag,
+  category_ur: "مصنوعات میں قدر کا اضافہ",
+  status: "published",
+  thumbnail: post.cardImage,
+  title_en: post.title,
+  description_en: post.subtitle,
+  content_en: Object.fromEntries(
+    localizedContentFields.map((field) => [field, post[field]])
+  ),
+  title_ur: "خیرپور کے کھجور کے باغات سے خالص کھجور کے شیرے تک",
+  description_ur:
+    "سندھ کی مشہور اصیل کھجوریں کس طرح گھروں اور بیرونِ ملک کے باورچی خانوں کے لیے قدرتی مٹھاس میں بدلتی ہیں۔",
+  content_ur: urduContent,
+  ui_ur: urduUi,
+}));
+
 export function getBlogBySlug(slug) {
   return blogPosts.find((post) => post.slug === slug);
+}
+
+export function getLocalizedBlogBySlug(slug, language = "en") {
+  const post = getBlogBySlug(slug);
+  if (!post || post.status !== "published") return undefined;
+
+  if (language !== "en" && language !== "ur") return undefined;
+  const translationAvailable =
+    Boolean(post[`title_${language}`]) &&
+    Boolean(post[`description_${language}`]) &&
+    Boolean(post[`content_${language}`]);
+  const contentLanguage = translationAvailable ? language : "en";
+  const localizedContent = post[`content_${contentLanguage}`];
+
+  return {
+    ...post,
+    ...localizedContent,
+    title: post[`title_${contentLanguage}`],
+    subtitle: post[`description_${contentLanguage}`],
+    ui: contentLanguage === "ur" ? post.ui_ur : undefined,
+    contentLanguage,
+    translationFallback: !translationAvailable,
+  };
 }

@@ -11,12 +11,24 @@ export const metadata = buildPageMetadata({
 });
 
 export default function BlogsPage() {
-  const posts = blogPosts.map(
-    ({ slug, tag, title, subtitle, date, readTime, cardImage }) => ({
+  const posts = blogPosts.filter((post) => post.status === "published").map(
+    ({
       slug,
       tag,
-      title,
-      subtitle,
+      title_en,
+      description_en,
+      title_ur,
+      description_ur,
+      date,
+      readTime,
+      cardImage,
+    }) => ({
+      slug,
+      tag,
+      title_en,
+      description_en,
+      title_ur,
+      description_ur,
       date,
       readTime,
       cardImage,

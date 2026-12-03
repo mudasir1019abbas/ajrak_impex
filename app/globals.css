@@ -90,6 +90,19 @@
 html { scroll-behavior: smooth; }
 body { @apply font-sans text-slate-700 antialiased bg-white; }
 
+.blog-urdu {
+  text-align: right;
+  line-height: 2;
+}
+
+.blog-urdu :is(p, li, th, td, figcaption) {
+  line-height: 2.1;
+}
+
+.blog-urdu :is(h1, h2, h3, h4) {
+  line-height: 1.8;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

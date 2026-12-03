@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Arrow } from "@/components/Icons";
 import ShareButton from "@/components/ShareButton";
+import { notoNastaliqUrdu } from "@/lib/fonts";
 
 export default function BlogList({ posts }) {
   return (
@@ -15,7 +16,7 @@ export default function BlogList({ posts }) {
             >
               {post.cardImage && (
                 <Link
-                  href={`/blogs/${post.slug}`}
+                  href={`/en/blog/${post.slug}`}
                   className="relative block aspect-video overflow-hidden bg-slate-100"
                 >
                   <Image
@@ -45,30 +46,48 @@ export default function BlogList({ posts }) {
                 </div>
 
                 <h2 className="mt-4 text-xl font-extrabold leading-snug text-navy-800">
-                  <Link
-                    href={`/blogs/${post.slug}`}
-                    className="transition-colors hover:text-maroon-700"
-                  >
-                    {post.title}
+                  <Link href={`/en/blog/${post.slug}`} className="transition-colors hover:text-maroon-700">
+                    {post.title_en}
                   </Link>
                 </h2>
 
                 <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
-                  {post.subtitle}
+                  {post.description_en}
                 </p>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                <div className={`mt-4 rounded-lg bg-slate-50 p-4 text-right ${notoNastaliqUrdu.className}`} lang="ur" dir="rtl">
+                  <h3 className="font-bold leading-relaxed text-navy-800">
+                    <Link href={`/ur/blog/${post.slug}`} className="transition-colors hover:text-maroon-700">
+                      {post.title_ur || post.title_en}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-8 text-slate-600">
+                    {post.description_ur || post.description_en}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <Link
-                    href={`/blogs/${post.slug}`}
+                    href={`/en/blog/${post.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-maroon-700 transition-all hover:gap-3"
                   >
-                    Read more <Arrow className="h-4 w-4" />
+                    English: Read more <Arrow className="h-4 w-4" />
                   </Link>
-                  <ShareButton
-                    path={`/blogs/${post.slug}`}
-                    title={post.title}
-                    description={post.subtitle}
-                  />
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/ur/blog/${post.slug}`}
+                      lang="ur"
+                      dir="rtl"
+                      className="rounded-full border border-maroon-200 px-4 py-2 text-sm font-semibold text-maroon-700 transition hover:bg-maroon-50"
+                    >
+                      اردو: مزید پڑھیں
+                    </Link>
+                    <ShareButton
+                      path={`/en/blog/${post.slug}`}
+                      title={post.title_en}
+                      description={post.description_en}
+                    />
+                  </div>
                 </div>
               </div>
             </article>
