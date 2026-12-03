@@ -39,6 +39,20 @@ alongside its English content. If a translation is unavailable, the localized
 lookup falls back to English; the fallback Urdu URL is marked `noindex` and
 uses the English URL as its canonical.
 
+For articles with a different layout, set `contentType: "blocks"` and provide
+`content_en.blocks` and `content_ur.blocks`. Each block can include a
+`heading`, `paragraphs`, `stats`, a `table` (`headers` and `rows`), numbered
+`steps`, `images` (with localized alt text and optional captions), bullet
+`items`, and a `note`. The shared renderer styles these blocks for both LTR and
+RTL.
+
+Language-specific article artwork can be supplied as `bannerImage_en` /
+`bannerImage_ur` and `ogImage_en` / `ogImage_ur`. The locale lookup selects the
+matching banner for the page and the matching Open Graph/Twitter image for
+social previews. Keep `cardImage` shared for the single listing card, and
+include image dimensions and descriptive alt text for each banner and social
+image.
+
 ## Urdu rendering
 
 The shared article component sets the article wrapper's `lang` and `dir` based

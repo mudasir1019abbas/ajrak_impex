@@ -88,6 +88,152 @@ function SectionHeading({ children }) {
   );
 }
 
+function BlogContentBlocks({ blocks, language }) {
+  const isUrdu = language === "ur";
+  const listIndent = isUrdu ? "pr-6" : "pl-6";
+  const tableAlignment = isUrdu ? "text-right" : "text-left";
+
+  return (
+    <div>
+      {blocks.map((block) => (
+        <section key={block.heading}>
+          <SectionHeading>{block.heading}</SectionHeading>
+          {block.paragraphs?.length > 0 && (
+            <div className="mt-4 space-y-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              {block.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+
+          {block.stats?.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {block.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-slate-200 border-t-4 border-t-maroon-700 bg-slate-50/70 p-4 shadow-sm"
+                >
+                  <b className="block text-2xl font-extrabold leading-tight text-navy-800">
+                    {stat.value}
+                  </b>
+                  <span className="mt-1.5 block text-xs leading-5 text-slate-600">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {block.table && (
+            <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+              <table className={`w-full min-w-[480px] border-collapse text-sm ${tableAlignment}`}>
+                <thead>
+                  <tr className="bg-navy-800 text-white">
+                    {block.table.headers.map((header) => (
+                      <th key={header} className="px-4 py-3 font-semibold">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-600">
+                  {block.table.rows.map((row) => (
+                    <tr key={row[0]} className="align-top">
+                      {row.map((cell, index) => (
+                        <td
+                          key={`${row[0]}-${index}`}
+                          className={`px-4 py-3 ${index === 0 ? "font-bold text-navy-800" : ""}`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {block.steps?.length > 0 && (
+            <ol className="mt-6 space-y-3">
+              {block.steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className={`relative rounded-xl border border-slate-200 bg-slate-50/70 py-4 shadow-sm ${
+                    isUrdu ? "pl-5 pr-16" : "pl-16 pr-5"
+                  }`}
+                >
+                  <span
+                    className={`absolute top-3.5 grid h-8 w-8 place-items-center rounded-full bg-maroon-700 text-sm font-bold text-white ${
+                      isUrdu ? "right-4" : "left-4"
+                    }`}
+                  >
+                    {index + 1}
+                  </span>
+                  <p className="text-base leading-7 text-slate-600">
+                    <b className="text-navy-800">{step.title}</b>{" "}
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {block.images?.length > 0 && (
+            <div className="mt-6 space-y-5">
+              {block.images.map((image) => (
+                <figure
+                  key={image.src}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                >
+                  <div
+                    className="relative w-full"
+                    style={{
+                      aspectRatio:
+                        image.width && image.height
+                          ? `${image.width} / ${image.height}`
+                          : "16 / 9",
+                    }}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 896px, 100vw"
+                      className="object-contain"
+                    />
+                  </div>
+                  {image.caption && (
+                    <figcaption className="border-t border-slate-100 px-4 py-3 text-xs leading-5 text-slate-500 sm:px-6">
+                      {image.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {block.items?.length > 0 && (
+            <ul
+              className={`mt-4 list-disc space-y-2 text-base leading-7 text-slate-600 ${listIndent}`}
+            >
+              {block.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+
+          {block.note && (
+            <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+              {block.note}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function DonutChart({ title, percent, display, primaryLabel, secondaryLabel, footnote }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -316,10 +462,18 @@ export default async function BlogPostPage({
 
           {post.bannerImage && (
             <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="relative aspect-video w-full bg-slate-100">
+              <div
+                className="relative w-full bg-slate-100"
+                style={{
+                  aspectRatio:
+                    post.bannerImage.width && post.bannerImage.height
+                      ? `${post.bannerImage.width} / ${post.bannerImage.height}`
+                      : "16 / 9",
+                }}
+              >
                 <Image
                   src={post.bannerImage.src}
-                  alt={contentLanguage === "ur" ? post.bannerAlt : post.bannerImage.alt}
+                  alt={post.bannerAlt || post.bannerImage.alt}
                   fill
                   priority
                   sizes="(min-width: 1024px) 896px, 100vw"
@@ -328,14 +482,16 @@ export default async function BlogPostPage({
               </div>
               {post.bannerImage.caption && (
                 <figcaption className="border-t border-slate-100 px-4 py-3 text-xs leading-5 text-slate-500 sm:px-6">
-                  {contentLanguage === "ur"
-                    ? post.bannerCaption
-                    : post.bannerImage.caption}
+                  {post.bannerCaption || post.bannerImage.caption}
                 </figcaption>
               )}
             </figure>
           )}
 
+          {post.contentType === "blocks" ? (
+            <BlogContentBlocks blocks={post.blocks} language={contentLanguage} />
+          ) : (
+            <>
           {post.introSections?.map((section) => (
             <section key={section.heading}>
               <SectionHeading>{section.heading}</SectionHeading>
@@ -528,8 +684,9 @@ export default async function BlogPostPage({
               </figure>
             )}
           </section>
+            </>
+          )}
 
-         
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
             <BackToBlogsLink label={ui.back} />
             <ShareButton
