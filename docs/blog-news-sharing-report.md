@@ -12,6 +12,8 @@
 | File | Purpose |
 |---|---|
 | `components/ShareButton.js` | Reusable `"use client"` Share button supporting native `navigator.share()`, automatic `navigator.clipboard.writeText()` (with `document.execCommand("copy")` fallback), and accessible `"Link copied!"` visual confirmation. |
+| `public/images/og/date-banner-og.jpg` | Compressed `1200×675` JPEG (~216 KB, under WhatsApp's 300 KB limit) Open Graph thumbnail for the Khairpur date syrup blog post. |
+| `public/images/og/default-og.jpg` | Compressed `1200×630` JPEG (~67 KB) branded fallback Open Graph thumbnail using the Ajrak bull emblem. |
 | `docs/blog-news-sharing-report.md` | Documentation summarizing modified files, sharing workflow, Open Graph metadata tags, and verification results. |
 
 ### Modified Files
@@ -19,11 +21,14 @@
 | File | Changes |
 |---|---|
 | `components/Icons.js` | Added `Share` and `Check` inline SVG icon components (`stroke="currentColor"`). |
-| `lib/seo.js` | Added `DEFAULT_ARTICLE_OG_IMAGE` (`/images/logo/ajrak-bull-emblem.png`), `toAbsoluteUrl()`, `buildArticleMetadata()`, and optional `ogTitle`, `siteName`, and `publishedTime` support in `buildPageMetadata()`. |
+| `lib/seo.js` | Added `DEFAULT_ARTICLE_OG_IMAGE` (`/images/og/default-og.jpg`, `1200×630`), `toAbsoluteUrl()`, `buildArticleMetadata()`, `og:image` width/height/type metadata support, and `ogTitle` / `siteName` / `publishedTime` fields in `buildPageMetadata()`. |
+| `data/blogs.js` | Added `ogImage` pointing to `/images/og/date-banner-og.jpg` (`1200×675`, `image/jpeg`) while keeping high-resolution `cardImage`/`bannerImage` untouched for UI rendering. |
+| `next.config.mjs` | Configured `htmlLimitedBots: /.*/` so `<meta property="og:*">` tags always render directly inside `<head>` for all crawlers and social previewers. |
 | `components/BlogList.js` | Added `<ShareButton>` inside every blog card footer alongside `Read more`, passing `path="/blogs/${post.slug}"`, `title`, and `description`. |
 | `components/NewsList.js` | Added `<ShareButton>` to both the featured news card (`newsArticles[0]`) and secondary news list cards (`newsArticles.slice(1)`), passing `path="/news/${slug}"`, `title`, and `description`. |
-| `app/blogs/[slug]/page.js` | Updated `generateMetadata()` to use `buildArticleMetadata()` with existing blog thumbnail priority (`cardImage || bannerImage || featureImage`) and fallback image, and added `<ShareButton variant="detail" />` to top and bottom action bars. |
-| `app/news/[slug]/page.js` | Updated `generateMetadata()` to use `buildArticleMetadata()` with existing news thumbnail (`article.image || article.images?.[0]`) and fallback image, and added `<ShareButton variant="detail" />` to top and bottom action bars. |
+| `app/blogs/[slug]/page.js` | Updated `generateMetadata()` to use `buildArticleMetadata()` with existing blog thumbnail priority (`ogImage || cardImage || bannerImage || featureImage`, including width/height/type) and fallback image, and added `<ShareButton variant="detail" />` to top and bottom action bars. |
+| `app/news/page.js` | Added explicit `width`, `height`, and `type` metadata fields on the lead news image (`blog1-image1.jpeg`). |
+| `app/news/[slug]/page.js` | Updated `generateMetadata()` to use `buildArticleMetadata()` with existing news thumbnail (`article.image || article.images?.[0]`, including width/height/type) and fallback image, and added `<ShareButton variant="detail" />` to top and bottom action bars. |
 
 ---
 
@@ -63,7 +68,7 @@ For every Blog and News detail page, Next.js renders:
 - `og:title` – Article title directly (`post.title` or `article.title`)
 - `og:description` – Article summary (`post.subtitle` or `article.text`)
 - `og:url` – Absolute article URL via `toAbsoluteUrl(path)` (`NEXT_PUBLIC_SITE_URL` / `VERCEL_PROJECT_PRODUCTION_URL` / `http://localhost:3000`)
-- `og:image` – Article's existing thumbnail (`post.cardImage || post.bannerImage || post.featureImage` for Blogs; `article.image || article.images?.[0]` for News), falling back to `DEFAULT_ARTICLE_OG_IMAGE` (`/images/logo/ajrak-bull-emblem.png`) when an article has no thumbnail
+- `og:image` – Article's existing thumbnail (`post.ogImage || post.cardImage || post.bannerImage || post.featureImage` for Blogs; `article.image || article.images?.[0]` for News), falling back to `DEFAULT_ARTICLE_OG_IMAGE` (`/images/og/default-og.jpg`) when an article has no thumbnail, along with `og:image:width`, `og:image:height`, and `og:image:type` (kept under 300 KB so WhatsApp displays previews reliably)
 - `og:site_name` – `Ajrak Impex`
 - `og:type` – `article` (with `publishedTime` when present on blog posts)
 - `twitter:card` – `summary_large_image`

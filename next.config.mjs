@@ -8,6 +8,8 @@ const nextConfig = {
   cacheComponents: true,
   // Required alongside cacheComponents (Next.js warns if omitted).
   partialPrefetching: true,
+  // Always emit metadata inside <head> (never streamed to <body>) for all bots and link previewers.
+  htmlLimitedBots: /.*/,
 
   images: {
     remotePatterns: [

@@ -13,6 +13,13 @@ export const blogPosts = [
       src: "/images/blogs/blog1/date-banner.jpeg",
       alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",
     },
+    ogImage: {
+      src: "/images/og/date-banner-og.jpg",
+      alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",
+      width: 1200,
+      height: 675,
+      type: "image/jpeg",
+    },
     bannerImage: {
       src: "/images/blogs/blog1/date-banner.jpeg",
       alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",

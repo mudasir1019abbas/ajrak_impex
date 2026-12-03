@@ -19,6 +19,9 @@ export const newsArticles = [
       {
         src: "/images/articles/blog1-image1.jpeg",
         alt: "Ajrak Impex owner and attendees at the ICCCES conference",
+        width: 1536,
+        height: 864,
+        type: "image/jpeg",
       },
       {
         src: "/images/articles/blog1-image2.jpeg",

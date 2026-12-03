@@ -28,6 +28,9 @@ export async function generateMetadata({ params }) {
     path: `/news/${article.slug}`,
     image: leadImage?.src,
     imageAlt: leadImage?.alt,
+    imageWidth: leadImage?.width,
+    imageHeight: leadImage?.height,
+    imageType: leadImage?.type,
   });
 }
 

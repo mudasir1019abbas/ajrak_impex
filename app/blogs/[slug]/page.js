@@ -19,13 +19,16 @@ export async function generateMetadata({ params }) {
   const post = getBlogBySlug(slug);
   if (!post) return {};
 
-  const leadImage = post.cardImage || post.bannerImage || post.featureImage;
+  const leadImage = post.ogImage || post.cardImage || post.bannerImage || post.featureImage;
   return buildArticleMetadata({
     title: post.title,
     description: post.subtitle,
     path: `/blogs/${post.slug}`,
     image: leadImage?.src,
     imageAlt: leadImage?.alt,
+    imageWidth: leadImage?.width,
+    imageHeight: leadImage?.height,
+    imageType: leadImage?.type,
     publishedTime: post.publishedAt,
   });
 }
