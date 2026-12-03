@@ -387,29 +387,7 @@ export default async function BlogPostPage({ params }) {
             )}
           </section>
 
-          <section>
-            <SectionHeading>Our label concept</SectionHeading>
-            <div className="mt-6 flex flex-wrap items-center gap-6 rounded-xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm">
-              <div className="mx-auto flex h-28 w-28 shrink-0 items-center justify-center rounded-full border-2 border-maroon-700 bg-white p-2 shadow-sm">
-                <Image
-                  src="/images/logo/ajrak-bull-emblem.png"
-                  alt="Ajrak Impex International emblem"
-                  width={96}
-                  height={96}
-                  className="rounded-full object-contain"
-                />
-              </div>
-              <div className="min-w-[220px] flex-1">
-                <p className="text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                  {post.labelConcept.text}
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-500">
-                  {post.labelConcept.note}
-                </p>
-              </div>
-            </div>
-          </section>
-
+         
           <div className="mt-10 border-t border-slate-100 pt-6">
             <BackToBlogsLink />
           </div>
