@@ -10,18 +10,18 @@ const sourceBlogPosts = [
     publishedAt: "2026-12-01",
     readTime: "6 min read",
     cardImage: {
-      src: "/images/blogs/blog1/date-banner.jpeg",
+      src: "/images/blogs/blog1/date-banner-branded.jpeg",
       alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",
     },
     ogImage: {
-      src: "/images/og/date-banner-og.jpg",
+      src: "/images/og/date-banner-branded-og.jpg",
       alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",
       width: 1200,
       height: 675,
       type: "image/jpeg",
     },
     bannerImage: {
-      src: "/images/blogs/blog1/date-banner.jpeg",
+      src: "/images/blogs/blog1/date-banner-branded.jpeg",
       alt: "Ajrak Impex International Khairpur dates, date honey, date syrup, and date palm harvest banner",
       caption:
         "From Khairpur’s palms to finished value-added products: whole dates, date honey, date syrup, paste, and powder.",
@@ -202,32 +202,32 @@ sourceBlogPosts.push({
   category_ur: "مصنوعات میں قدر کا اضافہ",
   status: "published",
   cardImage: {
-    src: "/images/blogs/blog2/thumbnail-blog2.jpeg",
+    src: "/images/blogs/blog2/banner-blog2-branded.jpeg",
     alt: "Illustrated guide to turning date seeds and rejected dates into animal feed",
   },
   ogImage_en: {
-    src: "/images/blogs/blog2/thumbnail-blog2.jpeg",
+    src: "/images/blogs/blog2/banner-blog2-branded.jpeg",
     alt: "Date seeds and rejected dates turned into animal feed",
     width: 1536,
     height: 1024,
     type: "image/jpeg",
   },
   ogImage_ur: {
-    src: "/images/blogs/blog2/ur-thumbnail-blog2.jpeg",
+    src: "/images/blogs/blog2/ur-thumbnail-blog2-branded.jpeg",
     alt: "کھجور کی گٹھلیوں اور ضائع شدہ کھجوروں سے جانوروں کا چارہ",
     width: 1536,
     height: 1024,
     type: "image/jpeg",
   },
   bannerImage_en: {
-    src: "/images/blogs/blog2/banner-blog2.jpeg",
+    src: "/images/blogs/blog2/banner-blog2-branded.jpeg",
     alt: "English infographic showing date by-products processed into animal feed",
     caption: "From date-palm by-products to packaged animal feed.",
     width: 1536,
     height: 1024,
   },
   bannerImage_ur: {
-    src: "/images/blogs/blog2/ur-banner-blog2.jpeg",
+    src: "/images/blogs/blog2/ur-banner-blog2-branded.jpeg",
     alt: "کھجور کے ضمنی اجزا سے جانوروں کا چارہ تیار کرنے کا اردو خاکہ",
     caption: "کھجور کے بیجوں اور ضائع شدہ کھجوروں سے چارے کی تیاری کے مراحل۔",
     width: 1536,
@@ -456,6 +456,307 @@ sourceBlogPosts.push({
         ],
         note:
           "ماخذ: ڈان (خیرپور کی کھجوریں اور SEZ؛ خیرپور میں کھجور کی کاشت)، دی ایکسپریس ٹریبیون (TDAP کے پیداواری حصے)، اور Feedipedia/FAO (گٹھلیوں اور ردّ شدہ کھجوروں کی خوراک)۔ لاگت، قیمت اور منافع کے اعداد مصنف کے مثالی اندازے ہیں، ضمانت نہیں۔",
+      },
+    ],
+  },
+  ui_ur: {
+    back: "تمام بلاگز پر واپس",
+    readMore: "مزید پڑھیں",
+    share: "شیئر کریں",
+    copied: "لنک کاپی ہو گیا!",
+    status: "مضمون کا لنک کلپ بورڈ میں کاپی ہو گیا۔",
+    language: "زبان",
+    english: "English",
+    urdu: "اردو",
+    minRead: "منٹ مطالعہ",
+  },
+});
+
+sourceBlogPosts.push({
+  slug: "banana-from-sindhs-fields-to-global-markets",
+  tag: "Value Addition",
+  title: "Banana: From Sindh’s Fields to Global Markets",
+  subtitle:
+    "A practical guide to banana growing, processing, export, cost and profit.",
+  author: "Ajrak Impex International",
+  date: "December 2026",
+  publishedAt: "2026-12-04",
+  readTime: "8 min read",
+  category_ur: "پیمائش، بزنس اور برآمدات",
+  status: "published",
+  cardImage: {
+    src: "/images/blogs/banana-banner-branded.jpeg",
+    alt: "Banana value chain from Sindh farms to global markets",
+  },
+  ogImage_en: {
+    src: "/images/blogs/banana-banner-branded.jpeg",
+    alt: "Banana value chain from Sindh farms to global markets",
+    width: 1536,
+    height: 1024,
+    type: "image/jpeg",
+  },
+  ogImage_ur: {
+    src: "/images/blogs/banana-urdu-banner-branded.jpeg",
+    alt: "سندھ کے کیلے کی قیمت، پروسیسنگ اور عالمی منڈیوں کا نقشہ",
+    width: 1536,
+    height: 1024,
+    type: "image/jpeg",
+  },
+  bannerImage_en: {
+    src: "/images/blogs/banana-banner-branded.jpeg",
+    alt: "Banana value chain infographic",
+    caption: "From cultivation and grading to processing and export.",
+    width: 1536,
+    height: 1024,
+  },
+  bannerImage_ur: {
+    src: "/images/blogs/banana-urdu-banner-branded.jpeg",
+    alt: "کیلے کی قدر میں اضافے اور برآمداتی سلسلہ",
+    caption: "زراعت، قابلیتِ استعمال، پروسیسنگ اور عالمی تجارت۔",
+    width: 1536,
+    height: 1024,
+  },
+  contentType: "blocks",
+  content_en: {
+    blocks: [
+      {
+        heading: "1. Why banana, why now?",
+        paragraphs: [
+          "Banana is Pakistan’s fastest-growing fruit crop. Output increased from about 139,000 tonnes in 2010–11 to a provisional 317,000 tonnes in 2024–25.",
+          "Sindh dominates national output, with about 79% of Pakistan’s 311,000 tonnes in 2023–24. Yet Pakistan’s exports remain far below world demand, creating a substantial opportunity for value addition and better trade.",
+        ],
+        stats: [
+          { value: "139K t", label: "2010–11 production" },
+          { value: "216K t", label: "2021–22 production" },
+          { value: "311K t", label: "2023–24 production" },
+          { value: "317K t", label: "2024–25 provisional" },
+        ],
+        note:
+          "Source: MNFSR Fruit Statistics 2023–24 and reports cited in the Banana Value Chain Guide.",
+      },
+      {
+        heading: "2. One plant, many products",
+        paragraphs: [
+          "Fresh fruit is only one use of the crop. The same harvest can supply chips and dried bananas, flour and puree, baby food, bakery ingredients, smoothies and jam.",
+        ],
+        items: [
+          "Fresh fruit: Basrai (Dwarf Cavendish), approximately 95–98% of Sindh’s banana area.",
+          "Chips and dried fruit: snack markets and longer shelf life.",
+          "Powder, flour and puree: baby food, bakery and smoothies.",
+          "Banana flowers: vegetable dishes, pickles and curries.",
+        ],
+      },
+      {
+        heading: "3. By-products and the circular economy",
+        paragraphs: [
+          "After harvesting, the mother plant is cut and discarded. Leaves, pseudostem fibre, sap, peels and rejects can be converted into useful materials rather than waste.",
+        ],
+        items: [
+          "Leaves: eco plates, food wrapping and mulch.",
+          "Pseudostem fibre: rope, mats, handbags and textile blends.",
+          "Sap: liquid organic fertiliser.",
+          "Peels and rejects: compost, biogas or feed only after safety validation.",
+          "Rhizome and chopped stem: compost and soil mulch.",
+        ],
+        note:
+          "How to process fibre: cut stem, peel sheaths, extract with a small decorticator, wash and dry for 2–3 days, then bale for rope or handicraft buyers.",
+      },
+      {
+        heading: "4. Sindh and Khairpur: where bananas grow",
+        paragraphs: [
+          "Sindh accounted for 79% of national banana output in 2023–24. Main producing districts include Khairpur, Naushahro Feroze, Shaheed Benazirabad, Tando Allahyar, Matiari, Hyderabad, Badin and Mirpurkhas.",
+          "Khairpur and Naushahro Feroze represented about 24% of Sindh’s output combined. Khairpur produced 34,295 tonnes, while Naushahro Feroze produced 24,634 tonnes.",
+        ],
+        table: {
+          headers: ["District", "Production 2023–24"],
+          rows: [
+            ["Khairpur", "34,295 tonnes"],
+            ["Naushahro Feroze", "24,634 tonnes"],
+            ["Shaheed Benazirabad", "16,390 tonnes"],
+            ["Sukkur", "1,845 tonnes"],
+            ["Ghotki", "1,711 tonnes"],
+            ["Shikarpur", "180 tonnes"],
+          ],
+        },
+      },
+      {
+        heading: "5. Export demand: who buys bananas?",
+        paragraphs: [
+          "Pakistan’s banana exports in 2024 were strongest to Afghanistan and Kazakhstan. Smaller recorded destinations included Kyrgyzstan, the UAE and Uzbekistan.",
+        ],
+        table: {
+          headers: ["Product", "Target markets", "Route"],
+          rows: [
+            ["Fresh Basrai bananas", "Afghanistan, Kazakhstan, Kyrgyzstan, Uzbekistan, Iran", "Road trucks"],
+            ["Fresh premium grade", "UAE, Saudi Arabia", "Air or reefer container via Karachi"],
+            ["Chips, powder, puree", "Gulf, UK, Central Asia", "Sea/air, dry cargo"],
+            ["Fibre, handicrafts, eco-plates", "Europe, China, Gulf", "Sea/air"],
+          ],
+        },
+        note:
+          "Fresh export prices have been around US$176–233 per tonne. Cold storage and post-harvest losses of 30–40% remain major constraints.",
+      },
+      {
+        heading: "6. Step-by-step: how to export",
+        steps: [
+          { title: "Register", description: "NTN, SECP/SMC company, bank account and chamber membership." },
+          { title: "Get export registration", description: "Register on Pakistan Single Window and open a bank profile for trade processes." },
+          { title: "Source and grade", description: "Buy from farmers and grade for size and ripeness at 75–80% maturity." },
+          { title: "Pack and cool", description: "Use ventilated 13–18 kg cartons and pre-cool. Use reefers for sea trips." },
+          { title: "Find HS codes and certificates", description: "Confirm banana HS codes and SPS requirements with PSW and an authorised clearing agent." },
+          { title: "Sign the sales contract", description: "Use a letter of credit or advance; confirm buyer import rules." },
+          { title: "Ship with records", description: "File the Goods Declaration and provide invoice, packing list, bill of lading and certificate of origin." },
+          { title: "Receive proceeds", description: "Use the buyer’s allowed remittance method and claim eligible refunds." },
+        ],
+      },
+      {
+        heading: "7. Cost and profit",
+        paragraphs: [
+          "Illustrative cost estimates range from Rs80,000–150,000 per acre to establish a crop; income may rise from about Rs200,000 per acre to around Rs500,000 today for productive high-yield systems.",
+          "An acre grossing Rs500,000 with Rs200,000 in costs leaves approximately Rs300,000. Waste, fibre and compost can improve margins.",
+        ],
+        table: {
+          headers: ["Product", "Yield", "Cost", "Sales", "Surplus"],
+          rows: [
+            ["Banana chips", "250 kg @ Rs865", "Rs130,000", "Rs162,500", "Rs32,500 (20%)"],
+            ["Green banana flour", "200 kg @ Rs750", "Rs115,000", "Rs150,000", "Rs35,000 (43%)"],
+          ],
+        },
+        note:
+          "Net profit means sales minus all costs. Processing requires quotations for fruit, labour, power, packaging, finance and taxes.",
+      },
+      {
+        heading: "8. A practical Khairpur value-addition cluster",
+        paragraphs: [
+          "Link farmers directly to grading and export packing. Around this central unit, add chips and flour lines, fibre and compost units, and a shared quality, branding and sales office.",
+          "Suggested path: months 1–3 farmer and buyer research; months 4–6 pilot unit; months 7–9 trials and samples; months 10–12 first commercial sales; years 2–3 expand.",
+        ],
+      },
+      {
+        heading: "9. Action plan",
+        paragraphs: [
+          "Farmers should choose certified tissue-culture plants, manage water carefully and sell at the correct maturity stage. Entrepreneurs should validate prices and buyers in Afghanistan, Central Asia and the Gulf before investing.",
+          "Ajrak IMPEX International provides a trading and coordination link for farmers, processors and export buyers.",
+        ],
+        items: [
+          "Phone: +92-300-5310821",
+          "Email: info@ajrakimpex.com",
+          "Website: www.ajrakimpex.com",
+        ],
+      },
+    ],
+  },
+  title_ur: "کیلا: سندھ کے کھیتوں سے عالمی منڈیوں تک",
+  description_ur:
+    "کیلے کی کاشت، پراسیسنگ، برآمد، لاگت اور منافع کے لیے عملی رہنما۔",
+  content_ur: {
+    blocks: [
+      {
+        heading: "1۔ کیلا: اب کیوں اہم ہے؟",
+        paragraphs: [
+          "کیلا پاکستان کی سب سے تیزی سے بڑھنے والی پھل کی فصل ہے۔ پیداوار 2010–11 میں تقریباً 139 ہزار ٹن سے بڑھ کر 2024–25 میں ابتدائی طور پر 317 ہزار ٹن ہو گئی۔",
+          "2023–24 میں سندھ ملک کی تقریباً 79 فیصد پیداوار کا حصہ تھا۔ برآمدات پھر بھی دنیا کی طلب کے مقابلے بہت کم ہیں، اس لیے قدر کا اضافہ اور بہتر تجارت کا بڑا موقع موجود ہے۔",
+        ],
+        stats: [
+          { value: "139 ہزار ٹن", label: "2010–11 کی پیداوار" },
+          { value: "216 ہزار ٹن", label: "2021–22 کی پیداوار" },
+          { value: "311 ہزار ٹن", label: "2023–24 کی پیداوار" },
+          { value: "317 ہزار ٹن", label: "2024–25 ابتدائی تخمینہ" },
+        ],
+      },
+      {
+        heading: "2۔ ایک پودا، متعدد مصنوعات",
+        paragraphs: ["تازہ کیلے کے علاوہ پھل کو چپس، خشک کیلے، آٹا، پیوری، بیبی فوڈ، پینٹری اور بیکری مصنوعات میں تبدیل کیا جا سکتا ہے۔"],
+        items: [
+          "تازہ پھل: بصری/باسرائی؛ سندھ کے رقبے کا تقریباً 95–98 فیصد۔",
+          "چپس اور خشک کیلے: زیادہ مدت تک محفوظ رہنے والے اسنیکس۔",
+          "پاؤڈر، آٹا اور پیوری: بیبی فوڈ، بیکری اور اسموتھی۔",
+          "کیلے کا پھول: سبزی، اچار اور سالن۔",
+        ],
+      },
+      {
+        heading: "3۔ ضمنی اجزا سے آمدنی",
+        paragraphs: ["کٹائی کے بعد پھول کے پودے اور برگ، تنے کی ریشہ دار تہ، رس، چھلکے اور رد شدہ پھل ضائع ہونے کے بجائے قابلِ استعمال خام مال بن سکتے ہیں۔"],
+        items: [
+          "پتے: ماحولیاتی پلیتیں، پیکیجنگ اور ملچ۔",
+          "پسوڈو-سٹیم ریشہ: رسی، چٹائی، ہینڈ بیگ اور کپڑا۔",
+          "رس: مائع نامیاتی کھاد۔",
+          "چھلکے اور رد شدہ پھل: کمپوسٹ، بائیوگیس یا محفوظ فارمولے کے بعد چارہ۔",
+          "زمین کی جڑ اور کٹا ہوا تنہ: کمپوسٹ اور ملچ۔",
+        ],
+      },
+      {
+        heading: "4۔ سندھ اور خیرپور میں پیداوار",
+        paragraphs: ["سندھ کی 2023–24 میں ملک کی 79 فیصد پیداوار تھی۔ اہم اضلاع میں خیرپور، نوشہرو فیروز، شہید بینظیر آباد، ٹنڈو الہ یار، مٹیاری، حیدرآباد، بدین اور میرپورخاص شامل ہیں۔"],
+        table: {
+          headers: ["ضلع", "2023–24 پیداوار"],
+          rows: [
+            ["خیرپور", "34,295 ٹن"],
+            ["نوشہرو فیروز", "24,634 ٹن"],
+            ["شہید بینظیر آباد", "16,390 ٹن"],
+            ["سکھر", "1,845 ٹن"],
+            ["گھوٹکی", "1,711 ٹن"],
+            ["شکارپور", "180 ٹن"],
+          ],
+        },
+      },
+      {
+        heading: "5۔ برآمد کی منڈیاں",
+        paragraphs: ["2024 میں پاکستان کے کیلے کی برآمدات میں افغانستان اور قزاکستان نمایاں تھے۔ چھوٹی مقداریں کرغزستان، متحدہ عرب امارات اور ازبکستان کو بھی گئی۔"],
+        table: {
+          headers: ["مصنوعات", "مقصد", "ترسیل"],
+          rows: [
+            ["تازہ کیلے", "افغانستان، قزاکستان، کرغزستان، ازبکستان، ایران", "ٹرک"],
+            ["اعلیٰ معیار", "متحدہ عرب امارات، سعودی عرب", "ہوا یا رِفر کنٹینر"],
+            ["چپس، پاؤڈر، پیوری", "خلیج، برطانیہ، وسطی ایشیا", "بحری/ہوائی"],
+            ["ریشہ اور ہینڈ کرافت", "یورپ، چین، خلیج", "بحری/ہوائی"],
+          ],
+        },
+      },
+      {
+        heading: "6۔ برآمد کا مرحلہ وار طریقہ",
+        steps: [
+          { title: "رجسٹریشن", description: "NTN، کمپنی رجسٹریشن، بینک اکاؤنٹ اور چیمبر ممبرشپ۔" },
+          { title: "برآمدی رجسٹریشن", description: "پاکستان سنگل ونڈو پر رجسٹریشن اور بینک پروفائل۔" },
+          { title: "خریداری اور درجہ بندی", description: "کاشتکاروں سے 75–80 فیصد پختگی پر خریداری اور سائز کی درجہ بندی۔" },
+          { title: "پیکنگ اور ٹھنڈک", description: "13–18 کلو کے ہوا دار کارٹن اور پری کولنگ؛ بحری سفر کے لیے رِفر۔" },
+          { title: "HS کوڈ اور سرٹیفکیٹ", description: "PSW اور کلیئرنگ ایجنٹ سے مطلوبہ SPS دستاویزات تصدیق کریں۔" },
+          { title: "سیلز کنٹریکٹ", description: "ایل سی یا پیشگی ادائیگی اور خریدار کے درآمدی ضوابط کی تصدیق۔" },
+          { title: "شپنگ اور دستاویزات", description: "Goods Declaration، انوائس، پیکنگ لسٹ، بل آف لیڈنگ اور اوریجن سرٹیفکیٹ۔" },
+          { title: "ادائیگی وصولی", description: "مجاز ریمٹنس طریقہ استعمال کریں اور قابلِ درخواست واپسی حاصل کریں۔" },
+        ],
+      },
+      {
+        heading: "7۔ لاگت اور منافع",
+        paragraphs: ["فی ایکڑ قائم کرنے کی مثالی لاگت 80 ہزار سے 150 ہزار روپے ہے۔ سرمایہ کاری کے بعد پیداواری نظام میں آمَدنی تقریباً 2 لاکھ سے 5 لاکھ روپے تک ہو سکتی ہے۔"],
+        table: {
+          headers: ["مصنوعات", "پیداوار", "لاگت", "فروخت", "باقی"],
+          rows: [
+            ["کیلے کی چپس", "250 کلو @ 865 روپے", "130,000 روپے", "162,500 روپے", "32,500 روپے"],
+            ["سبز کیلے کا آٹا", "200 کلو @ 750 روپے", "115,000 روپے", "150,000 روپے", "35,000 روپے"],
+          ],
+        },
+        note: "مثالی اعداد ہیں؛ اصل منافع پھل، مزدوری، بجلی، پیکیجنگ، مالیات اور ٹیکس سے قطع نظر حساب سے طے ہوگا۔",
+      },
+      {
+        heading: "8۔ خیرپور کی قدر میں اضافے کا منصوبہ",
+        paragraphs: ["کاشتکاروں کو گریڈنگ اور برآمد پیکیجنگ یونٹ سے جوڑیں۔ اس کے ساتھ چپس اور آٹا، ریشہ اور کمپوسٹ یونٹ، اور مشترکہ معیار، برانڈنگ اور فروخت دفتر قائم کیا جا سکتا ہے۔"],
+        items: [
+          "مہینے 1–3: کاشتکار اور خریدار کی تحقیق",
+          "مہینے 4–6: پائلٹ یونٹ",
+          "مہینے 7–9: نمونے اور آزمائش",
+          "مہینے 10–12: پہلی تجارتی فروخت",
+          "سال 2–3: کاروبار کی توسیع",
+        ],
+      },
+      {
+        heading: "9۔ عملی ایکشن پلان",
+        paragraphs: ["کاشتکار تصدیق شدہ ٹیشو کلچر پودے استعمال کریں، پانی کا منظم انتظام کریں اور مناسب پختگی پر پھل فروخت کریں۔ کاروباری سرمایہ کاری سے پہلے افغانستان، وسطی ایشیا اور خلیج کی قیمتوں اور خریداروں کی تصدیق کریں۔"],
+        items: [
+          "فون: +92-300-5310821",
+          "ای میل: info@ajrakimpex.com",
+          "ویب سائٹ: www.ajrakimpex.com",
+        ],
       },
     ],
   },
