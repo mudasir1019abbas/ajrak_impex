@@ -30,3 +30,11 @@ CREATE TABLE IF NOT EXISTS contactMessages(
   KEY idx_contact_messages_status (status),
   CONSTRAINT fk_contact_messages_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_agreements (
+  user_id INT UNSIGNED NOT NULL,
+  agreement_text VARCHAR(255) NOT NULL,
+  accepted_at DATETIME(3) NOT NULL,
+  PRIMARY KEY (user_id),
+  CONSTRAINT fk_user_agreements_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

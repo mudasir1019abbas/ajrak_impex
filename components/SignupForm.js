@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import AuthLayout from "@/components/AuthLayout";
 import { Button, Field } from "@/components/UI";
 import { Eye } from "@/components/Icons";
-import { validateRegister } from "@/lib/validators";
+import { SIGNUP_AGREEMENT_TEXT, validateRegister } from "@/lib/validators";
 import { useAuth } from "@/context/AuthContext";
 import { getRedirectTarget } from "@/lib/redirect";
 
@@ -40,20 +40,25 @@ export default function SignupForm() {
   if (isAuthenticated) return null;
 
   const onChange = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
+  const onAgreementChange = (e) => {
+    const accepted = e.target.checked;
+    setAgree(accepted);
+    if (accepted) setErrors((current) => ({ ...current, agree: undefined }));
+  };
   const score = strength(values.password);
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const errs = validateRegister(values);
+    if (loading) return;
+    const errs = validateRegister({ ...values, agree });
     if (values.confirm !== values.password) errs.confirm = "Passwords do not match.";
-    if (!agree) errs.agree = "Please accept the terms to continue.";
     setErrors(errs);
     setApiError("");
     if (Object.keys(errs).length) return;
 
     setLoading(true);
     try {
-      await register({ name: values.name, email: values.email, password: values.password });
+      await register({ name: values.name, email: values.email, password: values.password, agree });
     } catch (err) {
       setApiError(err.message || "Unable to sign up. Please try again.");
       setLoading(false);
@@ -110,11 +115,22 @@ export default function SignupForm() {
           )}
         </Field>
         <div>
-          <label className="flex items-start gap-2 text-sm text-slate-600">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-maroon-700" />
-            I agree to the Terms of Service and Privacy Policy.
+          <label htmlFor="signup-agreement" className="flex items-start gap-2 text-sm text-slate-600">
+            <input
+              id="signup-agreement"
+              name="agree"
+              type="checkbox"
+              required
+              checked={agree}
+              onChange={onAgreementChange}
+              disabled={loading}
+              aria-invalid={!!errors.agree}
+              aria-describedby={errors.agree ? "signup-agreement-error" : undefined}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-maroon-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon-700"
+            />
+            <span>{SIGNUP_AGREEMENT_TEXT}</span>
           </label>
-          {errors.agree && <p className="mt-1 animate-fade-in text-xs text-red-600">{errors.agree}</p>}
+          {errors.agree && <p id="signup-agreement-error" role="alert" className="mt-1 animate-fade-in text-xs text-red-600">{errors.agree}</p>}
         </div>
         {apiError && <p role="alert" className="animate-fade-up rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{apiError}</p>}
         <Button type="submit" disabled={loading} className="w-full">{loading ? "Creating account..." : "Sign up"}</Button>

@@ -1,85 +1,92 @@
-export const placeholderTeamAvatar = "/images/illustrations/team-placeholder-avatar.svg";
-export const placeholderTeamAvatarAlt = "Monogram avatar for a team member to be announced";
+import bukhariPortrait from "@/public/images/team/legal-team/lt1.jpeg";
+import sindhuPortrait from "@/public/images/team/core-team/ct2.jpeg";
+import mudasirPortrait from "@/public/images/team/core-team/ct4.jpeg";
+import mehtabPortrait from "@/public/images/team/core-team/ct3.jpeg";
+import hussainPortrait from "@/public/images/team/core-team/ct1.jpeg";
+import shoaibPortrait from "@/public/images/team/legal-team/lt4.jpeg";
+import rajaPortrait from "@/public/images/team/legal-team/lt3.jpeg";
+import imranPortrait from "@/public/images/team/legal-team/lt2.jpeg";
 
-export const teamSections = [
+export const legalTeamMembers = [
   {
-    id: "leadership",
-    anchorAlias: "core-team",
-    eyebrow: "Leadership",
-    title: "Founder & Executive Leadership",
-    subtitle: "The core leadership and statutory nominee guiding company vision, governance, and global partnerships.",
-    members: [
-      {
-        name: "Zulfiqar Ali Shah",
-        role: "Founder and Director",
-        avatar: "/images/illustrations/director-avatar.svg",
-        avatarAlt: "Monogram avatar for Zulfiqar Ali Shah",
-        details: [
-          "Sole director and shareholder.",
-          "Oversees company operations, trade, supplier and buyer relationships, and business management.",
-        ],
-      },
-      {
-        name: "Ms. Sindhu Abbasi",
-        role: "Company Nominee",
-        avatar: "/images/illustrations/nominee-avatar.svg",
-        avatarAlt: "Monogram avatar for Ms. Sindhu Abbasi",
-        details: ["Nominee of the single-member company, as required under Pakistan's company law."],
-      },
+    id: "bukhari-zulfiqar-shah",
+    name: "Adv. Bukhari Zulfiqar Shah",
+    team: "Legal",
+    role: "Founder and Director",
+    qualification: "Advocate High Court",
+    image: bukhariPortrait,
+    details: [
+      "International Law, Custom, Corporate, Oversees company operations, trade, supplier and buyer relationships, and business management.",
     ],
   },
   {
-    id: "sales-team",
-    eyebrow: "Commercial & Sourcing",
-    title: "Trade & Sales Team",
-    subtitle: "Specialists managing international sourcing, supplier vetting, and buyer relations across global markets.",
-    members: [
-      {
-        name: "To be announced",
-        role: "Import & Export Operations Lead",
-        avatar: placeholderTeamAvatar,
-        avatarAlt: placeholderTeamAvatarAlt,
-        details: [
-          "Manages cross-border freight logistics, customs clearance, and supplier coordination.",
-          "Oversees quality inspection across core product categories.",
-        ],
-      },
-      {
-        name: "To be announced",
-        role: "B2B Sales & Client Relations Manager",
-        avatar: placeholderTeamAvatar,
-        avatarAlt: placeholderTeamAvatarAlt,
-        details: [
-          "Handles international buyer inquiries, custom sourcing requests, and order fulfillment.",
-          "Supports new investors and trade partners with onboarding.",
-        ],
-      },
+    id: "shoaib-niaz-khaskheli",
+    name: "Shoaib Niaz Khaskheli",
+    team: "Legal",
+    role: "Advocate High Court",
+    image: shoaibPortrait,
+    details: ["Constitutional Petitions & Civil"],
+  },
+  {
+    id: "raja-sajjad-panhyar",
+    name: "Raja M. Sajjad H Panhyar",
+    team: "Legal",
+    role: "Advocate High Court",
+    image: rajaPortrait,
+  },
+  {
+    id: "imran-ali",
+    name: "Imran Ali",
+    team: "Legal",
+    role: "Advocate",
+    qualification: "Tax Advisor",
+    image: imranPortrait,
+    details: ["FBR, PRA, SRB, KPRA, SECP"],
+  },
+];
+
+export const coreTeamMembers = [
+  {
+    id: "sindhu",
+    name: "Ms. Sindhu",
+    team: "Core",
+    role: "Co-Director",
+    qualification: "Agri Business & Marketing Specialist",
+    image: sindhuPortrait,
+  },
+  {
+    id: "hussain-bux",
+    name: "Dr. Hussain Bux",
+    team: "Core",
+    role: "International Business Management",
+    qualification: "PhD in Business Administration",
+    image: hussainPortrait,
+    details: [
+      "Corporate Strategy, Business Development, Corporate Governance, CSR & Sustainability",
     ],
   },
   {
-    id: "consultancy-team",
-    eyebrow: "Advisory & Governance",
-    title: "Consultancy & Legal Team",
-    subtitle: "Advisors ensuring regulatory compliance, business registration, and smooth trade documentation.",
-    members: [
-      {
-        name: "To be announced",
-        role: "Corporate & Legal Advisor",
-        avatar: placeholderTeamAvatar,
-        avatarAlt: placeholderTeamAvatarAlt,
-        details: [
-          "Oversees SECP/FBR compliance, trade licensing, and contract verification.",
-          "Advises on single-member company governance and statutory filings.",
-        ],
-      },
-      {
-        name: "To be announced",
-        role: "Foreign Trade Consultant",
-        avatar: placeholderTeamAvatar,
-        avatarAlt: placeholderTeamAvatarAlt,
-        details: ["Guides young professionals and investors through international market entry.", "Advises on import compliance."],
-      },
-    ],
+    id: "um-e-farwa",
+    name: "Ms. Um-e-Farwa",
+    team: "Core",
+    role: "Senior HR",
+    initials: "UF",
   },
+  {
+    id: "mehtab-ali-phulpoto",
+    name: "Mr. Mehtab Ali Phulpoto",
+    team: "Core",
+    role: "Finance",
+    image: mehtabPortrait,
+  },
+  
+  {
+    id: "mudasir-abbas",
+    name: "Mr. Mudasir Abbas",
+    team: "Core",
+    role: "Web Developer, IT Expert",
+    image: mudasirPortrait,
+  },
+  
 ];
 

@@ -47,7 +47,7 @@ export function Field({ label, id, error, className = "", children, ...props }) 
 export function PageHero({ title, text }) {
   return (
     <section className="ajrak-pattern border-b border-slate-100">
-      <div className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-5 text-center sm:px-6 sm:py-9 lg:px-3">
         <h1 className="animate-fade-up text-3xl font-extrabold text-navy-800 sm:text-4xl">{title}</h1>
         <span className="mx-auto mt-3 block h-1 w-16 animate-fade-in rounded bg-maroon-700" />
         {text && <p className="mx-auto mt-4 max-w-2xl animate-fade-up text-slate-600 [animation-delay:150ms]">{text}</p>}

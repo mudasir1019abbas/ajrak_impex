@@ -1,5 +1,6 @@
-import { query } from "@/lib/db";
+import { getPool, query } from "@/lib/db";
 import { isAdminUserId } from "@/lib/adminConfig";
+import { SIGNUP_AGREEMENT_TEXT } from "@/lib/validators";
 
 // SQL version of the old Mongoose User model. A "user" here is a plain
 // object: { id, name, email, createdAt, updatedAt } — plus passwordHash
@@ -68,12 +69,32 @@ export async function getAdminUserPage({ search, limit, offset }) {
   };
 }
 
-export async function createUser({ name, email, passwordHash }) {
-  const result = await query(
-    "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
-    [name, email, passwordHash]
-  );
-  return findUserById(result.insertId);
+export async function createUser({ name, email, passwordHash, agree }) {
+  if (agree !== true) throw new Error("Please accept the terms and privacy policy to continue.");
+
+  const connection = await getPool().getConnection();
+  try {
+    await connection.beginTransaction();
+    const [result] = await connection.execute(
+      "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+      [name, email, passwordHash]
+    );
+    await connection.execute(
+      "INSERT INTO user_agreements (user_id, agreement_text, accepted_at) VALUES (?, ?, UTC_TIMESTAMP(3))",
+      [result.insertId, SIGNUP_AGREEMENT_TEXT]
+    );
+    const [rows] = await connection.execute(
+      `SELECT ${COLUMNS} FROM users WHERE id = ? LIMIT 1`,
+      [result.insertId]
+    );
+    await connection.commit();
+    return rowToUser(rows[0]);
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
 }
 
 // Session cookies carry the user id as a string. Returns a positive

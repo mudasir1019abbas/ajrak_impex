@@ -26,7 +26,7 @@ export async function POST(request) {
     }
 
     const passwordHash = await bcrypt.hash(body.password, 12);
-    const user = await createUser({ name, email, passwordHash });
+    const user = await createUser({ name, email, passwordHash, agree: body.agree });
 
     await createSession(user.id);
 

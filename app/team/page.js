@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { Button, PageHero } from "@/components/UI";
+import { coreTeamMembers, legalTeamMembers } from "@/data/team";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -11,132 +12,69 @@ export const metadata = buildPageMetadata({
   path: "/team",
 });
 
-const placeholderAvatar = "/images/illustrations/team-placeholder-avatar.svg";
-const placeholderAvatarAlt = "Monogram avatar for a team member to be announced";
-
-const teamSections = [
-  {
-    id: "leadership",
-    anchorAlias: "core-team",
-    eyebrow: "Leadership",
-    title: "Founder & Executive Leadership",
-    subtitle:
-      "The core leadership and statutory nominee guiding company vision, governance, and global partnerships.",
-    members: [
-      {
-        name: "Adv. Bukhari Zulfiqar Shah",
-        role: "Founder and Director",
-        avatar: "/images/illustrations/director-avatar.svg",
-        avatarAlt: "Monogram avatar for Adv. Bukhari Zulfiqar Shah",
-        details: [
-          "Sole director and shareholder.",
-          "Oversees company operations, trade, supplier and buyer relationships, and business management.",
-        ],
-      },
-    
-    ],
-  }
- 
-];
-
 function TeamMemberCard({ member, index }) {
-  return (
-    <Reveal delay={index * 80}>
-      <article className="h-full rounded-xl bg-slate-50 p-6 ring-1 ring-slate-100 sm:p-8">
-        <div className="flex min-w-0 items-center gap-4">
-          <Image
-            src={member.avatar}
-            alt={member.avatarAlt}
-            width={96}
-            height={96}
-            sizes="96px"
-            className="h-20 w-20 shrink-0 rounded-xl ring-1 ring-slate-200 sm:h-24 sm:w-24"
-          />
-          <div className="min-w-0">
-            <p className="text-sm font-bold uppercase tracking-wide text-maroon-700">
-              {member.role}
-            </p>
-            <h3 className="mt-2 break-words text-xl font-extrabold text-navy-800 sm:text-2xl">
-              {member.name}
-            </h3>
-          </div>
-        </div>
-        <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
-          {member.details.map((detail) => (
-            <li key={detail} className="flex gap-2">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-maroon-700"
-              />
-              <span>{detail}</span>
-            </li>
-          ))}
-        </ul>
-      </article>
-    </Reveal>
-  );
-}
+  const isLegal = member.team === "Legal";
 
-function TeamSection({
-  id,
-  anchorAlias,
-  eyebrow,
-  title,
-  subtitle,
-  members,
-  legalCallout,
-}) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 bg-white py-14"
+    <div
+      className="mx-auto h-full w-full min-w-0 max-w-xs motion-safe:animate-fade-up"
+      style={{ animationDelay: `${(index % 4) * 60}ms` }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {anchorAlias && (
-          <span id={anchorAlias} className="block h-0 scroll-mt-24" aria-hidden="true" />
-        )}
-        <Reveal className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-maroon-700">
-            {eyebrow}
-          </p>
-          <h2 id={`${id}-title`} className="mt-2 text-3xl font-extrabold text-navy-800">
-            {title}
-          </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-600">
-            {subtitle}
-          </p>
-        </Reveal>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {members.map((member, index) => (
-            <TeamMemberCard
-              key={`${member.name}-${member.role}`}
-              member={member}
-              index={index}
-            />
-          ))}
+      <article
+        id={member.id}
+        aria-labelledby={`${member.id}-name`}
+        className="relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-maroon-700/30 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
+      >
+        <div className="relative shrink-0 px-4 pb-5 pt-14">
+          <span
+            className={`absolute right-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+              isLegal ? "bg-navy-800 text-white" : "bg-maroon-700 text-white"
+            }`}
+          >
+            {member.team}
+          </span>
+          <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full bg-maroon-50 shadow-md ring-4 ring-white">
+            {member.image ? (
+              <Image
+                src={member.image}
+                alt={`Portrait of ${member.name}`}
+                fill
+                sizes="144px"
+                className="object-cover object-[50%_35%]"
+              />
+            ) : (
+              <span
+                role="img"
+                aria-label={`Initials avatar for ${member.name}; photograph not provided`}
+                className="flex h-full w-full items-center justify-center text-4xl font-extrabold tracking-wider text-maroon-700"
+              >
+                {member.initials}
+              </span>
+            )}
+          </div>
         </div>
 
-        {legalCallout && (
-          <div className="mt-8 rounded-xl border border-slate-200 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <div>
-              <h3 className="font-bold text-navy-800">Legal & compliance</h3>
-              <p className="mt-1 text-sm leading-6 text-slate-600">
-                Review the company structure, published registration references,
-                and legal contact information.
-              </p>
+        <div className="px-4 py-4 text-center">
+          <h3 id={`${member.id}-name`} className="break-words text-lg font-extrabold leading-6 text-navy-800">
+            {member.name}
+          </h3>
+          <p className="mt-2 text-sm font-semibold leading-6 text-maroon-700">
+            {member.role}
+          </p>
+          {member.qualification && (
+            <p className="mt-1 text-sm leading-6 text-slate-600">{member.qualification}</p>
+          )}
+
+          {member.details?.length > 0 && (
+            <div className="mt-3 space-y-2 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-600">
+              {member.details.map((detail) => (
+                <p key={detail}>{detail}</p>
+              ))}
             </div>
-            <Button
-              href="/legal#company-information"
-              className="mt-4 shrink-0 sm:mt-0"
-            >
-              Legal Info <Arrow className="h-4 w-4" />
-            </Button>
-          </div>
-        )}
-      </div>
-    </section>
+          )}
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -144,13 +82,39 @@ export default function Team() {
   return (
     <>
       <PageHero
-        title="Our Team"
-        text="Meet the people responsible for leading and supporting Ajrak Impex International."
+        title="Meet Our Team"
+        text="Working together across business, technology, finance, and law to support your growth."
       />
 
-      {teamSections.map((section) => (
-        <TeamSection key={section.id} {...section} />
-      ))}
+      <div className=" py-5 sm:py-9">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="space-y-12">
+            {[
+              { id: "legal-team", title: "Legal Team", members: legalTeamMembers },
+              { id: "core-team", title: "Core Team", members: coreTeamMembers },
+            ].map(({ id, title, members }) => (
+              <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
+                {id === "legal-team" && (
+                  <span id="leadership" className="block h-0 scroll-mt-24" aria-hidden="true" />
+                )}
+                <div className="mb-6 flex items-center gap-4">
+                  <h2 id={`${id}-title`} className="text-xl font-extrabold text-navy-800 sm:text-2xl">
+                    {title}
+                  </h2>
+                  <span aria-hidden="true" className="h-px flex-1 bg-maroon-700/20" />
+                </div>
+                <div className="flex gap-5 overflow-x-auto pb-4 scrollbar-none">
+                  {members.map((member, index) => (
+                    <div key={member.id} className="w-full shrink-0 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]">
+                      <TeamMemberCard member={member} index={index} />
+                    </div>
+                  ))}
+                </div>
+             </section>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <section className="ajrak-pattern py-14">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
