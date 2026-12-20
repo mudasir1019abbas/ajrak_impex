@@ -1,5 +1,8 @@
-import { PageHero } from "@/components/UI";
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import NewsList from "@/components/NewsList";
+import { getNewsSummaries } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -58,19 +61,20 @@ export const newsArticles = [
   },
 ];
 
-export default function NewsPage() {
+export default async function NewsPage() {
   // Send only what the list needs; full article bodies stay on the server.
-  const articles = newsArticles.map(({ slug, title, date, tag, text, images }) => ({
+  const articles = (await getNewsSummaries()).map(({ slug, title, date, tag, text, image, isDb, id }) => ({
     slug,
     title,
     date,
     tag,
     text,
-    image: images?.[0],
+    image,
+    isDb,
+    id,
   }));
   return (
     <>
-      <PageHero title="News" text="News, guides and stories from the world of Ajrak and global trade." />
       <NewsList articles={articles} />
     </>
   );

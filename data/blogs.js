@@ -1,5 +1,6 @@
 const sourceBlogPosts = [
   {
+    id: "blog-1",
     slug: "from-khairpurs-palms-to-pure-date-syrup",
     tag: "Value Addition",
     title: "From Khairpur’s Palms to Pure Date Syrup",
@@ -190,6 +191,7 @@ const sourceBlogPosts = [
 ];
 
 sourceBlogPosts.push({
+  id: "blog-2",
   slug: "date-seed-animal-feed-from-khairpur",
   tag: "Value Addition",
   title: "From Date Seeds & Rejects to Profitable Animal Feed",
@@ -473,6 +475,7 @@ sourceBlogPosts.push({
 });
 
 sourceBlogPosts.push({
+  id: "blog-3",
   slug: "banana-from-sindhs-fields-to-global-markets",
   tag: "Value Addition",
   title: "Banana: From Sindh’s Fields to Global Markets",

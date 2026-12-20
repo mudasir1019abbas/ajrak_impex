@@ -7,13 +7,13 @@ import ShareButton from "@/components/ShareButton";
 export default function NewsList({ articles: newsArticles }) {
   return (
     <>
-      <section className="bg-white py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
-              <div>
+      <section className="overflow-x-clip bg-white py-8 sm:py-10">
+        <div className="mx-auto min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
+              <div className="min-w-0">
                 {newsArticles.length > 0 && (
-                  <article className="border-b-2 border-navy-800 pb-8">
-                    {newsArticles[0].image && (
+                  <article className="min-w-0 border-b-2 border-navy-800 pb-8">
+                    {/* {newsArticles[0].image && (
                       <Link
                         href={`/news/${newsArticles[0].slug}`}
                         className="relative mb-6 block aspect-video overflow-hidden rounded-xl bg-slate-100"
@@ -26,12 +26,12 @@ export default function NewsList({ articles: newsArticles }) {
                           className="object-cover"
                         />
                       </Link>
-                    )}
+                    )} */}
                     <div className="flex flex-wrap items-center gap-3 text-xs">
                       <span className="rounded-full bg-maroon-50 px-3 py-1 font-semibold text-maroon-700">{newsArticles[0].tag}</span>
                       <time className="text-slate-500">{newsArticles[0].date}</time>
                     </div>
-                    <h2 className="mt-4 text-3xl font-extrabold leading-tight text-navy-800 sm:text-4xl">
+                    <h2 className="mt-4 break-words text-3xl font-extrabold leading-tight text-navy-800 sm:text-4xl">
                       <Link href={`/news/${newsArticles[0].slug}`} className="transition-colors hover:text-maroon-700">
                         {newsArticles[0].title}
                       </Link>
@@ -59,7 +59,7 @@ export default function NewsList({ articles: newsArticles }) {
                         <span className="font-semibold uppercase tracking-wide text-maroon-700">{p.tag}</span>
                         <time className="text-slate-500">{p.date}</time>
                       </div>
-                      <h3 className="mt-2 text-xl font-bold text-navy-800 transition-colors hover:text-maroon-700">
+                      <h3 className="mt-2 break-words text-xl font-bold text-navy-800 transition-colors hover:text-maroon-700">
                         <Link href={`/news/${p.slug}`}>{p.title}</Link>
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-slate-600">{p.text}</p>
@@ -81,7 +81,7 @@ export default function NewsList({ articles: newsArticles }) {
                 </div>
               </div>
 
-              <aside className="lg:sticky lg:top-24 lg:self-start">
+              <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
                 <div className="border-t-4 border-maroon-700 pt-4">
                   <h2 className="text-xl font-extrabold text-navy-800">Latest News</h2>
                   <div className="mt-3 divide-y divide-slate-200">

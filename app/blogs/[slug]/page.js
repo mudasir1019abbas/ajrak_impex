@@ -1,14 +1,19 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
-import { PageHero } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
 import ShareButton from "@/components/ShareButton";
 import BlogLocaleAttributes from "@/components/BlogLocaleAttributes";
 import { notoNastaliqUrdu } from "@/lib/fonts";
 import { blogPosts, getLocalizedBlogBySlug } from "@/data/blogs";
+import { getCmsArticle } from "@/lib/cms";
+import DbBlogArticle, { getDbBlogMetadata } from "@/components/blog/DbBlogArticle";
 import { SITE_NAME, buildArticleMetadata, getSiteUrl } from "@/lib/seo";
+import BlogSocialBar from "@/components/BlogSocialBar";
 
 export const ensureStatic = "navigation";
 
@@ -73,10 +78,10 @@ function getArticleMetadata(post, path) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getLocalizedBlogBySlug(slug, "en");
-  if (!post) return {};
-
-  return getArticleMetadata(post, `/en/blog/${post.slug}`);
+  const staticPost = getLocalizedBlogBySlug(slug, "en");
+  if (staticPost) return getArticleMetadata(staticPost, `/en/blog/${staticPost.slug}`);
+  const dbArticle = await getCmsArticle("blog", slug);
+  return dbArticle ? getDbBlogMetadata(dbArticle) : {};
 }
 
 function SectionHeading({ children }) {
@@ -322,7 +327,11 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = getLocalizedBlogBySlug(slug, language);
 
-  if (!post) notFound();
+  if (!post) {
+    const dbArticle = language === "en" ? await getCmsArticle("blog", slug) : null;
+    if (!dbArticle) notFound();
+    return <DbBlogArticle article={dbArticle} />;
+  }
 
   const contentLanguage = post.contentLanguage;
   const ui = post.ui || englishUi;
@@ -382,8 +391,6 @@ export default async function BlogPostPage({
             : "blog-english"
         }
       >
-      <PageHero title={post.title} text={post.subtitle} />
-
       <article className="bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
@@ -411,6 +418,12 @@ export default async function BlogPostPage({
                 description={post.subtitle}
                 variant="detail"
                 labels={ui}
+              />
+              <BlogSocialBar
+                articleId={post.id}
+                slug={post.slug}
+                title={post.title}
+                description={post.subtitle}
               />
             </div>
           </div>

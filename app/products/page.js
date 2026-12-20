@@ -1,8 +1,11 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import Reveal from "@/components/Reveal";
 import ProductCatalog from "@/components/ProductCatalog";
-import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { Button, SectionTitle } from "@/components/UI";
 import { Arrow, Container, FileCheck, Globe } from "@/components/Icons";
-import productCategories from "@/data/products";
+import { getPublicProductGroups } from "@/lib/publicProducts";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -17,32 +20,26 @@ const support = [
   { icon: FileCheck, title: "Customs guidance", text: "Get support understanding the paperwork and clearance steps involved." },
 ];
 
-export default function Services() {
+export default async function Services() {
+  const { groups } = await getPublicProductGroups();
   return (
     <div className="w-full min-w-0 overflow-x-clip">
-      <PageHero
-        title="Our Products"
-        text="Explore our product range by category. Choose a category to see the products available for sourcing."
-      />
-
-      <section className="w-full min-w-0 overflow-x-clip bg-white py-14">
+      <section className="w-full min-w-0 overflow-x-clip bg-white py-8 sm:py-10">
         <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Find what you need"
             title="Explore Our Categories"
-            subtitle="Source machinery, electronics, gaming products, mobile accessories, toys, travel items, shoes, home goods, kitchen products, jewelry and industrial chemicals."
           />
-          <ProductCatalog categories={productCategories} />
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <ProductCatalog categories={groups} />
+          {/* <p className="mt-6 text-center text-sm text-slate-500">
             Product photos are illustrative. Product options, pricing and availability are confirmed with you before an order.
-          </p>
+          </p> */}
           <div className="mt-7 text-center">
             <Button href="/contact">Ask About Our Products <Arrow className="h-4 w-4" /></Button>
           </div>
         </div>
       </section>
 
-      <section id="sodium-dithionite" className="bg-navy-800 py-14 text-white">
+      {/* <section id="sodium-dithionite" className="bg-navy-800 py-14 text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[1.1fr_1fr] md:items-center lg:px-8">
           <Reveal direction="left">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/60">Featured Chemical Product</p>
@@ -69,11 +66,11 @@ export default function Services() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </section> */}
 
-      <section className="ajrak-pattern py-14">
+      {/* <section className="ajrak-pattern py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle title="Support From First Step to Delivery" subtitle="Importing can feel complicated. We work through the key steps with you and explain what to expect." />
+          <SectionTitle title="Support From First Step to Delivery" />
           <div className="grid gap-6 md:grid-cols-3">
             {support.map(({ icon: Icon, title, text }, index) => (
               <Reveal key={title} delay={index * 100}>
@@ -89,7 +86,7 @@ export default function Services() {
             <Button href="/contact">Discuss Your Requirements <Arrow className="h-4 w-4" /></Button>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

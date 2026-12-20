@@ -44,8 +44,6 @@ export default function AdminDashboard({ admin }) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
 
     async function loadSection() {
       if (section === "overview") {

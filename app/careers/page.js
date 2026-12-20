@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
-import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { Button, SectionTitle } from "@/components/UI";
 import { careerOpportunities as opportunities } from "@/data/pages";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -14,17 +14,10 @@ export const metadata = buildPageMetadata({
 export default function Careers() {
   return (
     <>
-      <PageHero
-        title="Careers at Ajrak Impex"
-        text="Join a team making global trade more accessible and helping ambitious people grow."
-      />
-
-      <section className="bg-white py-14">
+      <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Grow with us"
             title="Make an impact through trade"
-            subtitle="We value curiosity, clear communication and a willingness to learn. Our work brings together products, people and opportunities across borders."
           />
           <div className="grid gap-6 md:grid-cols-3">
             {opportunities.map((opportunity, index) => (

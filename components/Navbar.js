@@ -51,7 +51,7 @@ export default function Navbar() {
       className={`sticky top-0 z-50 bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"
         }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8 lg:h-20 lg:px-12">
+      <div className="w-full bg-blue-100mmx-auto flex h-16 items-center justify-between px-4 lg:h-20">
         <Logo />
 
         {/* Desktop navigation */}

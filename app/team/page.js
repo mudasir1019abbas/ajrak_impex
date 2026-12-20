@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import TeamMembersCarousel from "@/components/TeamMembersCarousel";
 import { Arrow } from "@/components/Icons";
-import { Button, PageHero } from "@/components/UI";
+import { Button } from "@/components/UI";
 import { coreTeamMembers, legalTeamMembers } from "@/data/team";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -15,14 +15,10 @@ export const metadata = buildPageMetadata({
 
 export default function Team() {
   return (
-    <>
-      <PageHero
-        title="Meet Our Team"
-        text="Working together across business, technology, finance, and law to support your growth."
-      />
+    <div className="min-w-0 overflow-x-clip">
 
-      <div className="py-5 sm:py-9">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="py-4 sm:py-6">
+        <div className="mx-auto min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-12">
             {[
               { id: "legal-team", title: "Legal Team", members: legalTeamMembers },
@@ -91,6 +87,6 @@ export default function Team() {
           </div>
         </Reveal>
       </section>
-    </>
+    </div>
   );
 }

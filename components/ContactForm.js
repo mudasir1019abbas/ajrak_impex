@@ -71,11 +71,11 @@ export default function ContactForm() {
   };
 
   return (
-    <Reveal direction="left">
+    <Reveal direction="left" className="min-w-0">
       <form
         onSubmit={onSubmit}
         noValidate
-        className="rounded-xl bg-white p-6 shadow-lg ring-1 ring-slate-100 sm:p-8"
+        className="min-w-0 rounded-xl bg-white p-5 shadow-lg ring-1 ring-slate-100 sm:p-8"
       >
         <h2 className="text-xl font-extrabold text-navy-800">Send Us a Message</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">

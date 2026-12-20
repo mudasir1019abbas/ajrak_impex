@@ -1,6 +1,8 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import BlogList from "@/components/BlogList";
-import { PageHero } from "@/components/UI";
-import { blogPosts } from "@/data/blogs";
+import { getBlogSummaries } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -10,8 +12,8 @@ export const metadata = buildPageMetadata({
   path: "/blogs",
 });
 
-export default function BlogsPage() {
-  const posts = blogPosts.filter((post) => post.status === "published").map(
+export default async function BlogsPage() {
+  const posts = (await getBlogSummaries()).map(
     ({
       slug,
       tag,
@@ -22,6 +24,8 @@ export default function BlogsPage() {
       date,
       readTime,
       cardImage,
+      isDb,
+      id,
     }) => ({
       slug,
       tag,
@@ -32,15 +36,13 @@ export default function BlogsPage() {
       date,
       readTime,
       cardImage,
+      isDb,
+      id,
     })
   );
 
   return (
     <>
-      <PageHero
-        title="Blogs"
-        text="In-depth stories, trade insights, and value-addition guides from Ajrak Impex International."
-      />
       <BlogList posts={posts} />
     </>
   );

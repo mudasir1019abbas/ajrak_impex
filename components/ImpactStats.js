@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Briefcase, Globe, MapPin, Plane } from "@/components/Icons";
-import { PageHero } from "@/components/UI";
+import { SectionTitle } from "@/components/UI";
 
 const stats = [
   {
@@ -85,12 +85,9 @@ function CountUp({ value }) {
 
 export default function ImpactStats() {
   return (
-    <section className="ajrak-pattern w-full min-w-0 overflow-x-clip py-12 text-slate-700 sm:py-14" aria-labelledby="impact-stats-title">
+    <section className="ajrak-pattern w-full min-w-0 overflow-x-clip py-12 text-slate-700 sm:py-14" aria-label="Ajrak Impex at a glance">
       <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <PageHero
-          title="Ajrak Impex at a glance"
-          text="A clear start to global trade"
-        />
+        <SectionTitle title="Ajrak Impex at a glance" />
         <div className="grid min-w-0 grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:grid-cols-4">
           {stats.map(({ value, label, detail, icon: Icon }) => (
             <article

@@ -41,27 +41,27 @@ export const careerOpportunities = [
 export const howWeWorkSteps = [
   {
     title: "Contact",
-    text: "The customer sends the product, quantity, and destination.",
+    text: "Share product, quantity, and destination.",
     detail: "Share the product name or specification, required quantity, preferred packing, and destination country. We use these details to confirm the sourcing route and prepare the next step.",
   },
   {
     title: "Quotation",
-    text: "Supplier, price, and lead time are confirmed.",
+    text: "Review price and delivery time.",
     detail: "We coordinate supplier and price details, clarify the available quantity, and confirm the expected lead time. Special specifications or delivery requirements are discussed before the order is confirmed.",
   },
   {
     title: "Order",
-    text: "Terms and payment are agreed upon in writing.",
+    text: "Confirm terms and payment.",
     detail: "Commercial terms, product details, quantity, payment conditions, and delivery arrangements are documented and agreed upon in writing before shipment planning begins.",
   },
   {
     title: "Shipping",
-    text: "Freight and import/export documentation are arranged.",
+    text: "Arrange freight and documents.",
     detail: "The shipment is prepared with the agreed freight method and required import/export paperwork. Documentation is coordinated for the origin, transit, and destination requirements.",
   },
   {
     title: "Delivery",
-    text: "Customs clearance and handover are completed.",
+    text: "Clear customs and receive goods.",
     detail: "The shipment moves through customs clearance and the agreed delivery process. After clearance and handover are completed, the goods are made available to the customer at the confirmed location.",
   },
 ];

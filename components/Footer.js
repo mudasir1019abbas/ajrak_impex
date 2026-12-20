@@ -8,7 +8,7 @@ const currentYear = new Date().getFullYear();
 export default function Footer() {
   return (
     <footer className="ajrak-pattern-dark text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-3 lg:px-12">
+      {/* <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-3 lg:px-12">
         <div>
           <Logo light />
           <p className="mt-4 text-sm font-semibold text-white/90">Ajrak Impex International (SMC-Private) Limited</p>
@@ -66,11 +66,39 @@ export default function Footer() {
             <li><Link href="/legal#risk" className="transition-colors hover:text-white hover:underline">Risk Disclaimer</Link></li>
           </ul>
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-maroon-700">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-6 py-3 text-xs text-white/85 sm:flex-row sm:px-8 lg:px-12">
           <p>&copy; {currentYear} Ajrak Impex International. All rights reserved.</p>
+          
+           <div className="mt-4 flex gap-3">
+            {socialLinks.map(({ label, icon: Icon, href }) => {
+              const className = "flex h-9 w-9 items-center justify-center  rounded-full border border-white/30 transition hover:bg-white hover:text-navy-800";
+              return href ? (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  aria-label={`Ajrak Impex on ${label}`}
+                  className={className}
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ) : (
+                <span
+                  key={label}
+                  role="img"
+                  aria-label={`${label} link not provided`}
+                  title={label}
+                  className={className}
+                >
+                  <Icon className="h-5 w-5" />
+                </span>
+              );
+            })}
+          </div>
           <p>Import &bull; Invest &bull; Grow</p>
         </div>
       </div>

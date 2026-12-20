@@ -1,17 +1,14 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
-export function SectionTitle({ eyebrow, title, subtitle, align = "center" }) {
+export function SectionTitle({ title, align = "center" }) {
   return (
-    <Reveal className={`mb-10 ${align === "center" ? "text-center" : ""}`}>
-      {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.3em] text-maroon-700">{eyebrow}</p>}
-      <h2 className="mt-2 text-2xl font-extrabold text-navy-800 sm:text-3xl">{title}</h2>
+    <Reveal className={`mb-6 ${align === "center" ? "text-center" : ""}`}>
+      <h2 className="text-2xl font-extrabold text-navy-800 sm:text-3xl">{title}</h2>
       <span className={`mt-3 block h-1 w-14 rounded bg-maroon-700 ${align === "center" ? "mx-auto" : ""}`} />
-      {subtitle && <p className={`mt-4 max-w-2xl text-slate-600 ${align === "center" ? "mx-auto" : ""}`}>{subtitle}</p>}
     </Reveal>
   );
 }
-
 const variants = {
   primary: "bg-maroon-700 text-white hover:bg-maroon-800",
   navy: "bg-navy-800 text-white hover:bg-navy-900",
@@ -41,17 +38,5 @@ export function Field({ label, id, error, className = "", children, ...props }) 
       )}
       {error && <p className="mt-1 animate-fade-in text-xs text-red-600">{error}</p>}
     </div>
-  );
-}
-
-export function PageHero({ title, text }) {
-  return (
-    <section className="ajrak-pattern border-b border-slate-100">
-      <div className="mx-auto max-w-7xl px-4 py-5 text-center sm:px-6 sm:py-9 lg:px-3">
-        <h1 className="animate-fade-up text-3xl font-extrabold text-navy-800 sm:text-4xl">{title}</h1>
-        <span className="mx-auto mt-3 block h-1 w-16 animate-fade-in rounded bg-maroon-700" />
-        {text && <p className="mx-auto mt-4 max-w-2xl animate-fade-up text-slate-600 [animation-delay:150ms]">{text}</p>}
-      </div>
-    </section>
   );
 }

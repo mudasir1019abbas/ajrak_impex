@@ -1,5 +1,11 @@
 export const serviceDivisions = [
   {
+    slug: "global-trade",
+    title: "Global Trade",
+    shortTitle: "Global Trade",
+    description: "Import, export, sourcing, purchasing and trade facilitation support.",
+  },
+  {
     slug: "business-registration",
     title: "Business Registration & Compliance",
     shortTitle: "Registration & Compliance",

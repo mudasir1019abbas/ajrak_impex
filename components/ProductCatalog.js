@@ -27,7 +27,7 @@ export default function ProductCatalog({ categories }) {
         role="group"
         aria-label="Filter products by category"
       >
-        <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 px-1">
+        {/* <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 px-1">
           {categoryNames.map((category) => {
             const selected = category === activeCategory;
             return (
@@ -46,13 +46,13 @@ export default function ProductCatalog({ categories }) {
               </button>
             );
           })}
-        </div>
+        </div> */}
       </div>
 
-      <p className="mb-5 text-center text-sm text-slate-500" aria-live="polite">
+      {/* <p className="mb-5 text-center text-sm text-slate-500" aria-live="polite">
         Showing {products.length} {products.length === 1 ? "product" : "products"}
         {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
-      </p>
+      </p> */}
 
       <div className="grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-live="polite">
         {products.map((product, index) => (

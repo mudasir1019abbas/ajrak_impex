@@ -1,6 +1,5 @@
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { PageHero } from "@/components/UI";
 import { MapPin, Phone, Mail } from "@/components/Icons";
 import { contactInfo } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
@@ -15,16 +14,12 @@ export const metadata = buildPageMetadata({
 export default function Contact() {
   return (
     <>
-      <PageHero
-        title="Contact Us"
-        text="Have a general question about our company, offices, or working together? Send us a message."
-      />
-      <section className="ajrak-pattern py-12">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="ajrak-pattern overflow-x-clip py-8 sm:py-10">
+        <div className="mx-auto grid min-w-0 max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <ContactForm />
 
-          <Reveal direction="right" className="space-y-6">
-            <div className="rounded-xl bg-white p-6 shadow-lg ring-1 ring-slate-100 sm:p-8">
+          <Reveal direction="right" className="min-w-0 space-y-6">
+            <div className="min-w-0 rounded-xl bg-white p-5 shadow-lg ring-1 ring-slate-100 sm:p-8">
               <h2 className="text-xl font-extrabold text-navy-800">{contactInfo.company}</h2>
               <p className="mt-2 text-sm text-slate-500">{contactInfo.registration}</p>
               <h3 className="mt-6 font-bold text-navy-800">Our Offices</h3>

@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
-import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { Button, SectionTitle } from "@/components/UI";
 import { howWeWorkSteps as steps } from "@/data/pages";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -13,29 +13,22 @@ export const metadata = buildPageMetadata({
 
 export default function HowWeWorkPage() {
   return (
-    <>
-      <PageHero
-        title="How We Work"
-        text="A clear, documented trade process from first contact to final handover."
-      />
-
-      <section className="bg-white py-14">
+    <div className="min-w-0 overflow-x-clip">
+      <section className="overflow-x-clip bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Our trade process"
             title="Five Steps From Contact to Delivery"
-            subtitle="Each stage is confirmed and documented so that product, commercial, shipping, and delivery details remain clear."
           />
 
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-5">
             {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 80} direction="zoom">
-                <li className="h-full rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
+              <Reveal key={step.title} delay={index * 80} direction="zoom" className="min-w-0">
+                <li className="h-full min-w-0 rounded-xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-maroon-700 text-lg font-bold text-white shadow-md">
                     {index + 1}
                   </span>
                   <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-maroon-700">Step {index + 1}</p>
-                  <h2 className="mt-2 text-xl font-extrabold text-navy-800">{step.title}</h2>
+                  <h2 className="mt-2 break-words text-xl font-extrabold text-navy-800">{step.title}</h2>
                   <p className="mt-3 text-sm font-semibold leading-6 text-navy-800">{step.text}</p>
                   <p className="mt-3 text-sm leading-6 text-slate-600">{step.detail}</p>
                 </li>
@@ -45,8 +38,8 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <section className="ajrak-pattern py-14">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[1.15fr_1fr] md:items-center lg:px-8">
+      <section className="ajrak-pattern overflow-x-clip py-8 sm:py-10">
+        <div className="mx-auto grid min-w-0 max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-[1.15fr_1fr] md:items-center lg:px-8">
           <Reveal direction="left">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-maroon-700">Start an enquiry</p>
             <h2 className="mt-3 text-3xl font-extrabold text-navy-800">Tell Us What You Need</h2>
@@ -68,6 +61,6 @@ export default function HowWeWorkPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

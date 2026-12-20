@@ -95,7 +95,7 @@ export default function TeamMembersCarousel({ members, label = "team members" })
         <button
           type="button"
           aria-label={`Scroll ${label} backward`}
-          onClick={() => scrollByDirection(-320)}
+          onClick={() => scrollByDirection(-312)}
           className={scrollButtonClass}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function TeamMembersCarousel({ members, label = "team members" })
         <button
           type="button"
           aria-label={`Scroll ${label} forward`}
-          onClick={() => scrollByDirection(320)}
+          onClick={() => scrollByDirection(312)}
           className={scrollButtonClass}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -116,12 +116,12 @@ export default function TeamMembersCarousel({ members, label = "team members" })
 
       <div
         ref={scrollerRef}
-        className="flex flex-row flex-wrap gap-3 sm:flex-nowrap sm:overflow-x-auto sm:scrollbar-none"
+        className="flex flex-row flex-wrap gap-3 sm:flex-nowrap sm:snap-x sm:snap-mandatory sm:overflow-x-auto sm:scrollbar-none"
       >
         {members.map((member, index) => (
           <div
             key={member.id}
-            className="box-border flex-[1_1_calc(50%-6px)] sm:flex-[1_0_300px]"
+            className="box-border flex-[1_1_calc(50%-6px)] snap-start sm:flex-[1_0_300px]"
           >
             <TeamMemberCard member={member} index={index} />
           </div>

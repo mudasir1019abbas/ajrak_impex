@@ -1,44 +1,77 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Icons";
-import { PageHero } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
 import ShareButton from "@/components/ShareButton";
 import { newsArticles } from "../page";
+import { getCmsArticle } from "@/lib/cms";
+import RichTextRenderer from "@/components/admin/content/RichTextRenderer";
 import { SITE_NAME, buildArticleMetadata, getSiteUrl } from "@/lib/seo";
 // Every valid URL is known at build time. Unknown URLs must render fully before the
 // response is sent, so they return a real 404 status (not a 200 "soft 404").
 export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
+  // Static articles are prebuilt; database articles use the dynamic runtime route below.
   return newsArticles.map(({ slug }) => ({ slug }));
+}
+
+function summaryFromArticle(article) {
+  const image = article.image || article.images?.[0];
+  return {
+    title: article.title,
+    description: article.text,
+    path: `/news/${article.slug}`,
+    image: image?.src,
+    imageAlt: image?.alt,
+    imageWidth: image?.width,
+    imageHeight: image?.height,
+    imageType: image?.type,
+  };
+}
+
+function summaryFromDb(article) {
+  return {
+    title: article.seoTitle || article.title,
+    description: article.seoDescription || article.summary || article.title,
+    path: `/news/${article.slug}`,
+    image: article.seoImage || article.thumbnail || undefined,
+    imageAlt: article.title,
+  };
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const article = newsArticles.find((item) => item.slug === slug);
-  if (!article) return {};
-
-  const leadImage = article.image || article.images?.[0];
-  return buildArticleMetadata({
-    title: article.title,
-    description: article.text,
-    path: `/news/${article.slug}`,
-    image: leadImage?.src,
-    imageAlt: leadImage?.alt,
-    imageWidth: leadImage?.width,
-    imageHeight: leadImage?.height,
-    imageType: leadImage?.type,
-  });
+  const staticArticle = newsArticles.find((item) => item.slug === slug);
+  if (staticArticle) return buildArticleMetadata(summaryFromArticle(staticArticle));
+  const dbArticle = await getCmsArticle("news", slug);
+  return dbArticle ? buildArticleMetadata(summaryFromDb(dbArticle)) : {};
 }
 
 export default async function NewsArticlePage({ params }) {
   const { slug } = await params;
-  const article = newsArticles.find((item) => item.slug === slug);
+  const staticArticle = newsArticles.find((item) => item.slug === slug);
+  const dbArticle = staticArticle ? null : await getCmsArticle("news", slug);
 
-  if (!article) notFound();
+  if (!staticArticle && !dbArticle) notFound();
+
+  // Keep the original design for existing static articles and use the same
+  // shell with structured rich-text content for database-created articles.
+  const article = staticArticle || {
+    slug: dbArticle.slug,
+    title: dbArticle.title,
+    text: dbArticle.summary || dbArticle.title,
+    tag: dbArticle.category || "Company News",
+    date: new Date(dbArticle.publishedAt || dbArticle.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+    images: dbArticle.thumbnail ? [{ src: dbArticle.thumbnail, alt: dbArticle.title, width: 1200, height: 630, type: "image/jpeg" }] : [],
+    sections: [],
+    content: dbArticle.content,
+  };
 
   const siteUrl = getSiteUrl();
   const parsedDate = Date.parse(article.date);
@@ -68,7 +101,6 @@ export default async function NewsArticlePage({ params }) {
     <>
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <PageHero title={article.title} text={article.text} />
       <article className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
@@ -84,8 +116,12 @@ export default async function NewsArticlePage({ params }) {
             />
           </div>
 
+          {article.content && (
+            <RichTextRenderer content={article.content} className="[&_img]:rounded-xl" />
+          )}
+
           <div className="space-y-8">
-            {article.sections.map((section, sectionIndex) => (
+            {(article.sections || []).map((section, sectionIndex) => (
               <section key={section.heading}>
                 <h2 className="text-xl font-bold text-navy-800">{section.heading}</h2>
                 <div className="mt-3 space-y-4 leading-7 text-slate-600">

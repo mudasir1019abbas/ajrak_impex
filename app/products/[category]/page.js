@@ -1,20 +1,20 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageBox from "@/components/ImageBox";
 import Reveal from "@/components/Reveal";
 import { Arrow, Container, FileCheck, Globe, Truck } from "@/components/Icons";
-import { Button, PageHero, SectionTitle } from "@/components/UI";
+import { Button, SectionTitle } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
-import productCategories from "@/data/products";
+import { getPublicProductGroups } from "@/lib/publicProducts";
 import { buildPageMetadata, getSiteUrl } from "@/lib/seo";
-
-export function generateStaticParams() {
-  return productCategories.map(({ slug }) => ({ category: slug }));
-}
 
 export async function generateMetadata({ params }) {
   const { category: slug } = await params;
-  const category = productCategories.find((item) => item.slug === slug);
+  const { groups } = await getPublicProductGroups();
+  const category = groups.find((item) => item.slug === slug);
 
   return category
     ? buildPageMetadata({
@@ -29,7 +29,8 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductCategoryPage({ params }) {
   const { category: slug } = await params;
-  const category = productCategories.find((item) => item.slug === slug);
+  const { groups } = await getPublicProductGroups();
+  const category = groups.find((item) => item.slug === slug);
 
   if (!category) notFound();
 
@@ -68,10 +69,9 @@ export default async function ProductCategoryPage({ params }) {
     <>
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <PageHero title={category.title} text={category.description} />
 
-      <section className="bg-white py-12 sm:py-14">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+      <section className="overflow-x-clip bg-white py-8 sm:py-10">
+        <div className="mx-auto grid min-w-0 max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <Reveal className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-maroon-700">
               Category overview
@@ -103,19 +103,17 @@ export default async function ProductCategoryPage({ params }) {
         </div>
       </section>
 
-      <section className="ajrak-pattern py-12 sm:py-14">
+      <section className="ajrak-pattern overflow-x-clip py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Product range"
             title={`Explore ${category.title}`}
-            subtitle="Examples to help define your requirement. Availability and specifications are confirmed before quotation."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {category.products.map((product) => (
               <Link
                 key={product.slug}
                 href={`/products/${category.slug}/${product.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                   <ImageBox
@@ -127,7 +125,7 @@ export default async function ProductCategoryPage({ params }) {
                   />
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-2 px-4 py-4">
-                  <h3 className="font-bold leading-6 text-navy-800 transition-colors group-hover:text-maroon-700">
+                  <h3 className="break-words font-bold leading-6 text-navy-800 transition-colors group-hover:text-maroon-700">
                     {product.title}
                   </h3>
                   <Arrow className="h-4 w-4 shrink-0 text-maroon-700 transition-transform group-hover:translate-x-1" />

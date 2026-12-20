@@ -1,21 +1,21 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageBox from "@/components/ImageBox";
 import JsonLd from "@/components/JsonLd";
 import { Arrow, Container, FileCheck, Globe, Truck } from "@/components/Icons";
-import { Button, PageHero } from "@/components/UI";
-import { getAllProductParams, getProductBySlugs } from "@/data/products";
+import { Button } from "@/components/UI";
+import { getPublicProductGroups } from "@/lib/publicProducts";
 import { SITE_NAME, buildPageMetadata, getSiteUrl } from "@/lib/seo";
 
-export const ensureStatic = "navigation";
-
-export function generateStaticParams() {
-  return getAllProductParams();
-}
+// Database products are added at runtime, so this route cannot be locked to navigation-only.
 
 export async function generateMetadata({ params }) {
   const { category: categorySlug, product: productSlug } = await params;
-  const match = getProductBySlugs(categorySlug, productSlug);
+  const { find } = await getPublicProductGroups();
+  const match = find(categorySlug, productSlug);
   if (!match) return {};
 
   const { category, product } = match;
@@ -30,12 +30,14 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductDetailPage({ params }) {
   const { category: categorySlug, product: productSlug } = await params;
-  const match = getProductBySlugs(categorySlug, productSlug);
+  const { find } = await getPublicProductGroups();
+  const match = find(categorySlug, productSlug);
 
   if (!match) notFound();
 
   const { category, product } = match;
   const relatedProducts = category.products.filter((item) => item.slug !== product.slug);
+  const productDescription = product.detail || category.overview;
   const siteUrl = getSiteUrl();
   const productUrl = `${siteUrl}/products/${category.slug}/${product.slug}`;
 
@@ -43,7 +45,7 @@ export default async function ProductDetailPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: category.overview,
+    description: productDescription,
     image: product.image,
     category: category.title,
     brand: { "@type": "Brand", name: SITE_NAME },
@@ -70,9 +72,8 @@ export default async function ProductDetailPage({ params }) {
     <>
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <PageHero title={product.title} text={category.description} />
 
-      <section className="bg-white py-10 sm:py-14">
+      <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <Link
@@ -90,8 +91,8 @@ export default async function ProductDetailPage({ params }) {
             </Link>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
+          <div className="grid min-w-0 gap-6 lg:grid-cols-2 lg:items-start">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
               <div className="relative aspect-[4/3] w-full">
                 <ImageBox
                   src={product.image}
@@ -104,14 +105,14 @@ export default async function ProductDetailPage({ params }) {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <span className="inline-block rounded-full bg-maroon-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-maroon-700">
                 {category.title}
               </span>
               <h2 className="mt-3 text-2xl font-extrabold text-navy-800 sm:text-3xl">
                 {product.title}
               </h2>
-              <p className="mt-4 leading-7 text-slate-600">{category.overview}</p>
+              <p className="mt-4 leading-7 text-slate-600">{productDescription}</p>
               <p className="mt-3 text-sm leading-6 text-slate-500">
                 Specifications, minimum order quantities, pricing, and delivery timelines are confirmed for each order before proceeding.
               </p>

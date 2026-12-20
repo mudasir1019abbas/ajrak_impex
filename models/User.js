@@ -46,8 +46,7 @@ export async function getAdminUserPage({ search, limit, offset }) {
   const where = search ? "WHERE u.name LIKE ? OR u.email LIKE ?" : "";
   const params = search ? [`%${search}%`, `%${search}%`] : [];
   const countRows = await query(
-    `SELECT COUNT(*) AS total FROM users u ${where}`,
-    params
+    `SELECT COUNT(*) AS total FROM users u ${where}`, params
   );
   const rows = await query(
     `SELECT u.id, u.name, u.email, u.created_at AS createdAt

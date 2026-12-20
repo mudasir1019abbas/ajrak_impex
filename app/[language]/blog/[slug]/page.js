@@ -1,6 +1,12 @@
+// Database-backed content is resolved per request; render blocking so metadata stays in <head>.
+export const instant = false;
+
 import { notFound } from "next/navigation";
 import BlogPostPage from "@/app/blogs/[slug]/page";
 import { blogPosts, getLocalizedBlogBySlug } from "@/data/blogs";
+import { getCmsArticle } from "@/lib/cms";
+import { getDbBlogMetadata } from "@/components/blog/DbBlogArticle";
+import BlogSocialBar from "@/components/BlogSocialBar";
 import { buildArticleMetadata } from "@/lib/seo";
 
 const languages = ["en", "ur"];

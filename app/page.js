@@ -10,12 +10,16 @@ import {
 import { shippingContainers } from "@/data/images";
 import { homePaths as paths, homeSteps as steps, homeReasons as reasons, branchSocialLinks } from "@/data/home";
 import { buildPageMetadata } from "@/lib/seo";
+import { getCmsServiceBanners } from "@/lib/cms";
+import ServiceBanners from "@/components/ServiceBanners";
 
 export const metadata = buildPageMetadata({
   path: "/",
 });
 
-export default function Home() {
+export default async function Home() {
+  const serviceBanners = await getCmsServiceBanners();
+
   return (
     <>
       <section className="relative overflow-hidden text-white">
@@ -72,13 +76,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <ServiceBanners key={serviceBanners.map((banner) => banner.id).join("-")} banners={serviceBanners} />
 
-      <section id="trade-routes" className="bg-white py-14">
+      <section id="trade-routes" className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Our trade routes"
             title="Trade between Pakistan, China and the Middle East, handled end to end."
-            subtitle="Ajrak Impex sources and ships machinery, electronics, consumer goods, and industrial chemicals for buyers and sellers in Pakistan, with paperwork, freight, and clearance managed from its Karachi office."
           />
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
@@ -123,7 +126,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="khairpur-branch" className="ajrak-pattern py-14">
+
+      {/* <section id="khairpur-branch" className="ajrak-pattern py-14">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[1.2fr_1fr] lg:px-8">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-maroon-700">
@@ -178,14 +182,12 @@ export default function Home() {
             </Button>
           </Reveal>
         </div>
-      </section>
+      </section> */}
 
-      <section className="bg-white py-14">
+      <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Explore our range"
             title="Products for Every Need"
-            subtitle="Explore machinery, electronics, gaming gadgets, accessories, toys, travel items, footwear, home goods, kitchen products, jewelry and industrial chemicals."
           />
           <HomeProductCarousel />
           <div className="mt-7 text-center">
@@ -196,10 +198,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ajrak-pattern py-14" id="layers-to-work">
+      <section className="ajrak-pattern py-8 sm:py-10" id="layers-to-work">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="Find your starting point"
             title="Three Ways to Grow With Us"
           />
           <div className="grid gap-6 md:grid-cols-3">
@@ -225,10 +226,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-14">
+      <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            eyebrow="A clear way forward"
             title="Built for Beginners. Backed by Process."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -245,7 +245,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-14">
+      {/* <section className="bg-white py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <Reveal direction="left">
             <h2 className="text-2xl font-extrabold text-navy-800 sm:text-3xl">
@@ -277,7 +277,7 @@ export default function Home() {
             </Button>
           </Reveal>
         </div>
-      </section>
+      </section> */}
 
     </>
   );
