@@ -7,7 +7,6 @@ import {
   Globe,
   Truck,
 } from "@/components/Icons";
-import { shippingContainers } from "@/data/images";
 import { homePaths as paths, homeSteps as steps, homeReasons as reasons, branchSocialLinks } from "@/data/home";
 import { buildPageMetadata } from "@/lib/seo";
 import { getCmsServiceBanners } from "@/lib/cms";
@@ -19,65 +18,71 @@ export const metadata = buildPageMetadata({
 
 export default async function Home() {
   const serviceBanners = await getCmsServiceBanners();
+  const heroImage = serviceBanners[0]?.image || "/images/og/default-og.jpg";
 
   return (
     <>
-      <section className="relative overflow-hidden text-white">
-        <div className="mx-auto grid min-[769px]:grid-cols-2">
+     <section className="relative overflow-hidden text-white">
+        <div className="mx-auto grid grid-cols-1 min-[769px]:grid-cols-2">
+
+          {/* Introduction Section */}
           <div
             id="bg-issue"
-            className="bg-navy-700 containers-background animate-fade-up flex flex-col justify-center px-4 py-14 sm:px-6 md:py-20 lg:px-8"
-            style={{ "--hero-image": `url("${shippingContainers.src}")` }}
+            className="order-2 bg-navy-700 containers-background animate-fade-up flex flex-col justify-center px-4 py-10 sm:px-6 md:py-14 min-[769px]:order-1 lg:px-8"
           >
             <p
               id="bussiness-goal"
-              className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold uppercase tracking-[0.25em] text-white/70"
+              className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold uppercase tracking-[0.2em] text-white/70"
             >
               {["Ajrak", "Impex", "International"].map((word) => (
-                <span key={word} className="inline-flex items-center gap-2">
-                  <span>{word}</span>
-                </span>
+                <span key={word}>{word}</span>
               ))}
             </p>
-            <h1 className="mt-4 max-w-3xl text-left text-[clamp(2rem,2.75vw,2.75rem)] font-extrabold leading-[1.1] tracking-tight">
+
+            <h1 className="mt-4 max-w-xl text-left text-[clamp(1.8rem,2.5vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight">
               <span>Trade Between Pakistan, China and the Middle East,</span>
               <span className="block">Handled End to End.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-7 text-white/80">
-             We  sources and ships machinery, electronics, consumer
-              goods, and industrial chemicals for buyers and sellers in
-              Pakistan, with paperwork, freight, and clearance managed from its China, Middle East and Pakistan Offices.
+
+            <p className="mt-4 max-w-lg text-base leading-7 text-white/80">
+              We source and ship machinery, electronics, consumer goods, and
+              industrial chemicals for buyers and sellers in Pakistan, with
+              paperwork, freight, and clearance managed from our China,
+              Middle East and Pakistan offices.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button
-                href="/contact"
-                className="min-h-12 w-full px-6 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 sm:w-auto"
-              >
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href="/contact" className="min-h-11 px-5 text-sm">
                 Contact Our Team <Arrow className="h-4 w-4" />
               </Button>
+
               <Button
                 href="#trade-routes"
                 variant="light"
-                className="min-h-12 w-full px-6 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 sm:w-auto"
+                className="min-h-11 px-5 text-sm"
               >
                 Explore Trade Routes <Arrow className="h-4 w-4" />
               </Button>
             </div>
           </div>
 
-          <div className="relative hidden min-h-72 animate-fade-up min-[769px]:block sm:min-h-96 md:min-h-full">
-            <ImageBox
-              src={shippingContainers}
-              alt="Shipping containers"
-              priority
-              sizes="50vw"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
+          {/* Main Banner Section */}
+          {serviceBanners.length ? (
+            <ServiceBanners variant="hero" banners={serviceBanners} />
+          ) : (
+            <div className="relative order-1 aspect-[16/9] w-full self-center animate-fade-up overflow-hidden bg-navy-900 min-[769px]:order-2">
+              <ImageBox
+                src={heroImage}
+                alt="Ajrak Impex International"
+                priority
+                sizes="(min-width: 769px) 50vw, 100vw"
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            </div>
+          )}
+
         </div>
       </section>
-      <ServiceBanners key={serviceBanners.map((banner) => banner.id).join("-")} banners={serviceBanners} />
-
       <section id="trade-routes" className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
