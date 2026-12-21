@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Business &amp; Development Survey — Ajrak Impex International</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E3C',
+        'on-success': '#FFFFFF',
+        'warning': '#8C5800',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#87A0CD',
+        'light-secondary': '#AB3333',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF716C',
+        'light-on-secondary-container': '#70040F',
+        'light-tertiary': '#2E1E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#493200',
+        'light-on-tertiary-container': '#C3984A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#151C27',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D3DAE9',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3FF',
+        'light-surface-container': '#E7EEFE',
+        'light-surface-container-high': '#E2E8F8',
+        'light-surface-container-highest': '#DCE3F2',
+        'light-on-surface': '#151C27',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2A313C',
+        'light-inverse-on-surface': '#EBF1FF',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#87A0CD',
+        'dark-secondary': '#FFB3AE',
+        'dark-on-secondary': '#68000C',
+        'dark-secondary-container': '#8D1D20',
+        'dark-on-secondary-container': '#FF9E98',
+        'dark-tertiary': '#EEBF6D',
+        'dark-on-tertiary': '#422D00',
+        'dark-tertiary-container': '#493200',
+        'dark-on-tertiary-container': '#C3984A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D141E',
+        'dark-on-background': '#DCE3F2',
+        'dark-surface': '#0D141E',
+        'dark-surface-dim': '#0D141E',
+        'dark-surface-bright': '#333945',
+        'dark-surface-container-lowest': '#070E19',
+        'dark-surface-container-low': '#151C27',
+        'dark-surface-container': '#19202B',
+        'dark-surface-container-high': '#232A36',
+        'dark-surface-container-highest': '#2E3541',
+        'dark-on-surface': '#DCE3F2',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#DCE3F2',
+        'dark-inverse-on-surface': '#2A313C',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">storefront</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface leading-tight">AJRAK IMPEX International</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Import • Invest • Grow</span>
+          </div>
+        </div>
+
+        <a href="https://ajrakimpex.com" class="inline-flex items-center gap-gutter-xs rounded px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to AjrakImpex.com</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content: Full-Width Stacked Layout (Image + Details Row | Full-Width Form) -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Top Section: Two Equal-Width Parts (1. Image, 2. Details) -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Part 1: Image -->
+        <div class="w-full h-full overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUzR5gTyHhjFglUF37MddYyEHyU0ig3VvpplwKpwZLvRYjGjQ06OAHmMxG86T7CNBTB3TFrTF88C8_kDjgewlFK28TA7JZQUoAeoylI8qek9paGtBQUKigAqWx3oUsak-rXaOy42iy4kitXmSsmmyCJQmW_OWfSpTNQ6SZBgqjvwhQRuN6rc9DkQmwdEm4PLPSdGzKHX4bTPhYdbedXAyxafmKhOlUr2hbvD7IWX15aw3Q43eIVd4aJEgkGA39KLHSXg" alt="Ajrak Impex International advisor reviewing local business product samples with an entrepreneur" class="w-full aspect-video object-cover rounded">
+        </div>
+
+        <!-- Part 2: Details -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Local Business &amp; Startup Support</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Whether you already run a local business or are launching a new startup, our Khairpur Mirs and Karachi teams help with sourcing, e-commerce growth, and business registration.
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Khairpur Mirs: Abid Colony, Mirwah Road</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Karachi: Gulshan-e-Hadeed Phase 2</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+92-300-5310821</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">ajrakimpex@gmail.com</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bottom Section: Full-Width Form -->
+      <div class="w-full">
+      <form id="local-business-survey-form" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl" novalidate>
+        <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Business &amp; Startup Intake Form</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Select whether you already run a local business or are starting a new venture to share the relevant details.
+          </p>
+        </header>
+
+        <!-- Confirmation Banner (hidden until submit) -->
+        <div id="survey-confirmation" role="status" aria-live="polite" hidden class="rounded-md bg-light-surface-container border border-success p-gutter-md flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Details submitted</h2>
+            <p id="confirmation-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Thank you for sharing your business details with Ajrak Impex International.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 1: Business Stage Selector -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="mb-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">1. Which describes your current status? *</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex items-center gap-gutter-sm rounded border border-light-primary bg-light-surface-container-low p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input type="radio" name="businessStatus" value="existing" checked class="text-light-primary focus:ring-light-primary">
+              <span class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Existing Local Business</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">I already run a shop, trade, or service</span>
+              </span>
+            </label>
+
+            <label class="flex items-center gap-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <input type="radio" name="businessStatus" value="startup" class="text-light-primary focus:ring-light-primary">
+              <span class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">New Business / Startup</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">I want to launch a new venture</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Step 2A: Existing Local Business Details -->
+        <fieldset id="existing-business-fields" class="flex flex-col gap-gutter-lg">
+          <legend class="w-full pb-gutter-sm border-b border-light-outline-variant">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Existing Local Business Details</span>
+          </legend>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Registered or shop name *</span>
+              <input id="existing-name" name="existingName" type="text" required placeholder="e.g., Sindh Craft Traders" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- COMPONENT: select-native -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Years in operation *</span>
+              <select id="years-operating" name="yearsOperating" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select duration</option>
+                <option value="under-1">Less than 1 year</option>
+                <option value="1-3">1 – 3 years</option>
+                <option value="3-5">3 – 5 years</option>
+                <option value="5-plus">5+ years</option>
+              </select>
+            </label>
+
+            <!-- COMPONENT: select-native -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Current business category *</span>
+              <select id="existing-category" name="existingCategory" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select category</option>
+                <option value="retail">Retail Shop / Local Vendor</option>
+                <option value="wholesale">Wholesale &amp; Distribution</option>
+                <option value="ecommerce">E-Commerce &amp; Online Store</option>
+                <option value="manufacturing">Manufacturing / Workshop</option>
+                <option value="services">Local Services</option>
+              </select>
+            </label>
+
+            <!-- COMPONENT: select-native -->
+            <!-- <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Primary growth support needed</span>
+              <select id="existing-support" name="existingSupport" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select support area</option>
+                <option value="sourcing">Direct China / Middle East Sourcing</option>
+                <option value="ecommerce-expansion">E-Commerce &amp; Digital Expansion</option>
+                <option value="compliance">Registration, Tax &amp; Compliance</option>
+                <option value="investment">Scaling &amp; Trade Partnership</option>
+              </select>
+            </label> -->
+          </div>
+        </fieldset>
+
+        <!-- Step 2B: New Business / Startup Details (shown when Startup is selected) -->
+        <fieldset id="startup-business-fields" class="flex flex-col gap-gutter-lg" hidden>
+          <legend class="w-full pb-gutter-sm border-b border-light-outline-variant">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. New Business / Startup Details</span>
+          </legend>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Proposed startup or idea name</span>
+              <input id="startup-name" name="startupName" type="text" placeholder="e.g., Indus Tech Accessories (optional)" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- COMPONENT: select-native -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Target sector or product *</span>
+              <select id="startup-sector" name="startupSector" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select target sector</option>
+                <option value="ecommerce">E-Commerce &amp; Online Retail</option>
+                <option value="electronics">Electronics, Mobile &amp; Gaming Gadgets</option>
+                <option value="machinery">Machinery &amp; Small Manufacturing</option>
+                <option value="home-kitchen">Home Décor &amp; Kitchen Goods</option>
+                <option value="services">Local Services / Consultancy</option>
+              </select>
+            </label>
+
+            <!-- COMPONENT: select-native -->
+            <!-- <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Estimated starting budget</span>
+              <select id="startup-budget" name="startupBudget" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select budget range</option>
+                <option value="under-200k">Under PKR 200,000</option>
+                <option value="200k-1m">PKR 200,000 – 1,000,000</option>
+                <option value="1m-5m">PKR 1,000,000 – 5,000,000</option>
+                <option value="5m-plus">PKR 5,000,000+</option>
+              </select>
+            </label> -->
+
+            <!-- COMPONENT: select-native -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">First step you need help with</span>
+              <select id="startup-guidance" name="startupGuidance" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select guidance needed</option>
+                <option value="validation">Business Idea Validation &amp; Roadmap</option>
+                <option value="registration">Company &amp; Tax Registration</option>
+                <option value="sourcing">Initial Product Sourcing &amp; Import</option>
+                <option value="ecommerce-setup">E-Commerce Store Launch</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Contact Details & Notes -->
+        <fieldset class="flex flex-col gap-gutter-lg">
+          <legend class="w-full pb-gutter-sm border-b border-light-outline-variant">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">3. Contact Details</span>
+          </legend>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Full name *</span>
+              <input id="full-name" name="fullName" type="text" required placeholder="e.g., Bilal Ahmed Soomro" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">WhatsApp / Phone number *</span>
+              <input id="phone-number" name="phone" type="tel" inputmode="tel" required placeholder="+92-300-0000000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email address *</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md pointer-events-none">mail</span>
+                <input id="email-address" name="email" type="email" inputmode="email" required placeholder="you@business.pk" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </label>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Location*</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md pointer-events-none">mail</span>
+                <input id="email-address" name="location" type="text" inputmode="text" required placeholder="Location" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </label>
+            
+            <!-- COMPONENT: select-native -->
+            <!-- <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">City / District *</span>
+              <select id="city-district" name="city" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value disabled selected>Select your city or district</option>
+                <option value="khairpur">Khairpur Mirs</option>
+                <option value="karachi">Karachi</option>
+                <option value="sukkur">Sukkur</option>
+                <option value="hyderabad">Hyderabad</option>
+                <option value="larkana">Larkana</option>
+                <option value="other">Other City in Pakistan</option>
+              </select>
+            </label> -->
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Details</span>
+            <textarea id="business-notes" name="notes" rows="3" placeholder="Share any specific products, challenges, or goals you would like to discuss..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change"></textarea>
+          </label>
+        </fieldset>
+
+        <!-- Form Actions -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="reset" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Clear Form</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Submit Details</span>
+          </button>
+        </div>
+      </form>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">© 2026 Ajrak Impex International (SMC-Private) Limited</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">Reg. No. K399826</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pakistan • China • Middle East</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('local-business-survey-form');
+      const confirmation = document.getElementById('survey-confirmation');
+      const summary = document.getElementById('confirmation-summary');
+      const existingFields = document.getElementById('existing-business-fields');
+      const startupFields = document.getElementById('startup-business-fields');
+      const statusRadios = form ? form.querySelectorAll('input[name="businessStatus"]') : [];
+      if (!form || !confirmation || !existingFields || !startupFields) return;
+
+      function syncStatusView() {
+        const selected = form.querySelector('input[name="businessStatus"]:checked');
+        const isStartup = selected && selected.value === 'startup';
+        existingFields.hidden = isStartup;
+        startupFields.hidden = !isStartup;
+
+        statusRadios.forEach(function (radio) {
+          const card = radio.closest('label');
+          if (!card) return;
+          if (radio.checked) {
+            card.classList.add('border-light-primary', 'bg-light-surface-container-low');
+            card.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          } else {
+            card.classList.remove('border-light-primary', 'bg-light-surface-container-low');
+            card.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          }
+        });
+      }
+
+      statusRadios.forEach(function (radio) {
+        radio.addEventListener('change', syncStatusView);
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const selected = form.querySelector('input[name="businessStatus"]:checked');
+        if (summary) {
+          summary.textContent = selected && selected.value === 'startup'
+            ? 'Thank you for sharing your new startup details with Ajrak Impex International. Our team will reach out soon.'
+            : 'Thank you for sharing your existing local business details with Ajrak Impex International. Our team will reach out soon.';
+        }
+        confirmation.hidden = false;
+        confirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      form.addEventListener('reset', function () {
+        confirmation.hidden = true;
+        setTimeout(syncStatusView, 0);
+      });
+    })();
+  </script>
+
+
+</body></html>
