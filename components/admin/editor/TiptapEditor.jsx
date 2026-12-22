@@ -74,6 +74,47 @@ export default function TiptapEditor({ value, articleKey, onChange, mediaType = 
     command(editor.chain().focus()).run();
   };
 
+  function toggleBulletList() {
+    const { from, to, $from, $to } = editor.state.selection;
+    if (from !== to && $from.sameParent($to) && $from.parent.type.name === "paragraph") {
+      const selectedContent = editor.state.doc.slice(from, to).content;
+      const lines = [[]];
+      let hasLineBreak = false;
+
+      selectedContent.forEach((node) => {
+        if (node.type.name === "hardBreak") {
+          hasLineBreak = true;
+          lines.push([]);
+        } else if (node.isText && /[\r\n]/.test(node.text)) {
+          const parts = node.text.split(/\r\n|\r|\n/);
+          parts.forEach((part, index) => {
+            if (part) lines[lines.length - 1].push(node.withText(part));
+            if (index < parts.length - 1) {
+              hasLineBreak = true;
+              lines.push([]);
+            }
+          });
+        } else {
+          lines[lines.length - 1].push(node);
+        }
+      });
+
+      const items = lines
+        .filter((line) => line.some((node) => !node.isText || node.text.trim()))
+        .map((line) => ({
+          type: "listItem",
+          content: [{ type: "paragraph", content: line.map((node) => node.toJSON()) }],
+        }));
+
+      if (hasLineBreak && items.length > 1) {
+        editor.chain().focus().insertContentAt({ from, to }, { type: "bulletList", content: items }).run();
+        return;
+      }
+    }
+
+    editor.chain().focus().toggleBulletList().run();
+  }
+
   function setLink() {
     const previous = editor.getAttributes("link").href || "";
     const href = window.prompt("Link URL (https:// or /path)", previous);
@@ -118,7 +159,7 @@ export default function TiptapEditor({ value, articleKey, onChange, mediaType = 
           <ToolbarButton key={alignment} label={`Align ${alignment}`} icon={`align${alignment[0].toUpperCase()}${alignment.slice(1)}`} active={editor.isActive({ textAlign: alignment })} onClick={run((chain) => chain.setTextAlign(alignment))} />
         ))}
         <span className="mx-1 h-5 w-px bg-slate-300" />
-        <ToolbarButton label="Bullet list" icon="list" active={editor.isActive("bulletList")} onClick={run((chain) => chain.toggleBulletList())} />
+        <ToolbarButton label="Bullet list" icon="list" active={editor.isActive("bulletList")} onClick={toggleBulletList} />
         <ToolbarButton label="Numbered list" icon="listOrdered" active={editor.isActive("orderedList")} onClick={run((chain) => chain.toggleOrderedList())} />
         <ToolbarButton label="Blockquote" icon="quote" active={editor.isActive("blockquote")} onClick={run((chain) => chain.toggleBlockquote())} />
         <ToolbarButton label="Link" icon="link" active={editor.isActive("link")} onClick={setLink} />

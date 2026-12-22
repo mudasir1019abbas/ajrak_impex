@@ -1,6 +1,7 @@
 // Database-backed content is resolved per request; render blocking so metadata stays in <head>.
 export const instant = false;
 
+import { Suspense } from "react";
 import NewsList from "@/components/NewsList";
 import { getNewsSummaries } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
@@ -63,10 +64,11 @@ export const newsArticles = [
 
 export default async function NewsPage() {
   // Send only what the list needs; full article bodies stay on the server.
-  const articles = (await getNewsSummaries()).map(({ slug, title, date, tag, text, image, isDb, id }) => ({
+  const articles = (await getNewsSummaries()).map(({ slug, title, date, publishedAt, tag, text, image, isDb, id }) => ({
     slug,
     title,
     date,
+    publishedAt,
     tag,
     text,
     image,
@@ -74,8 +76,8 @@ export default async function NewsPage() {
     id,
   }));
   return (
-    <>
+    <Suspense fallback={null}>
       <NewsList articles={articles} />
-    </>
+    </Suspense>
   );
 }

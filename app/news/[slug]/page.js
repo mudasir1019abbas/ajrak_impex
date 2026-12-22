@@ -47,16 +47,16 @@ function summaryFromDb(article) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const staticArticle = newsArticles.find((item) => item.slug === slug);
-  if (staticArticle) return buildArticleMetadata(summaryFromArticle(staticArticle));
   const dbArticle = await getCmsArticle("news", slug);
-  return dbArticle ? buildArticleMetadata(summaryFromDb(dbArticle)) : {};
+  if (dbArticle) return buildArticleMetadata(summaryFromDb(dbArticle));
+  const staticArticle = newsArticles.find((item) => item.slug === slug);
+  return staticArticle ? buildArticleMetadata(summaryFromArticle(staticArticle)) : {};
 }
 
 export default async function NewsArticlePage({ params }) {
   const { slug } = await params;
-  const staticArticle = newsArticles.find((item) => item.slug === slug);
-  const dbArticle = staticArticle ? null : await getCmsArticle("news", slug);
+  const dbArticle = await getCmsArticle("news", slug);
+  const staticArticle = dbArticle ? null : newsArticles.find((item) => item.slug === slug);
 
   if (!staticArticle && !dbArticle) notFound();
 
