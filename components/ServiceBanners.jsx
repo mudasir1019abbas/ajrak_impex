@@ -12,11 +12,6 @@ export default function ServiceBanners({ banners, variant = "section" }) {
   const hasMultiple = banners.length > 1;
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (serviceDialogOpen && dialog && !dialog.open) dialog.showModal();
-  }, [serviceDialogOpen]);
-
-  useEffect(() => {
     if (banners.length < 2 || paused) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const timer = window.setInterval(() => {
@@ -25,24 +20,41 @@ export default function ServiceBanners({ banners, variant = "section" }) {
     return () => window.clearInterval(timer);
   }, [banners.length, paused]);
 
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (serviceDialogOpen && dialog && !dialog.open) dialog.showModal();
+  }, [serviceDialogOpen]);
+
   if (!banners.length) return null;
 
-  function showPrevious() {
-    setActiveIndex((index) => (index - 1 + banners.length) % banners.length);
-  }
-
-  function showNext() {
-    setActiveIndex((index) => (index + 1) % banners.length);
-  }
-
-  const requestServiceButton = (
-    <button
-      type="button"
-      onClick={() => setServiceDialogOpen(true)}
-      className="inline-flex min-h-11 items-center justify-center rounded-md bg-maroon-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-maroon-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700 focus-visible:ring-offset-2"
-    >
-      Request a Service
-    </button>
+  const controls = (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 bg-gradient-to-t from-navy-900/60 to-transparent px-3 pb-3 pt-8 sm:px-5 sm:pb-4">
+      {hasMultiple ? (
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-transparent px-3 py-2">
+          <div className="flex items-center gap-2" role="group" aria-label="Choose a banner">
+            {banners.map((banner, index) => (
+              <button
+                key={banner.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show banner ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                className={`h-2.5 w-2.5 rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.8)] transition ${index === activeIndex ? "bg-white" : "bg-white/65 hover:bg-white"}`}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <span />
+      )}
+      <button
+        type="button"
+        onClick={() => setServiceDialogOpen(true)}
+        className="pointer-events-auto inline-flex min-h-10 items-center justify-center rounded-md border border-white/80 bg-transparent px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-maroon-700 hover:border-maroon-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
+      >
+        Request a Service
+      </button>
+    </div>
   );
 
   const serviceDialog = (
@@ -63,7 +75,7 @@ export default function ServiceBanners({ banners, variant = "section" }) {
               Which service do you need?
             </h2>
             <p id="service-dialog-description" className="mt-2 text-sm leading-6 text-slate-600">
-              Choose a service to open its dedicated request form.
+              Choose a service to open its request form.
             </p>
           </div>
           <button
@@ -104,7 +116,7 @@ export default function ServiceBanners({ banners, variant = "section" }) {
   if (variant === "hero") {
     return (
       <div
-        className="order-1 flex w-full min-w-0 animate-fade-up flex-col justify-center bg-slate-50 min-[769px]:order-2"
+        className="order-1 flex h-full w-full min-w-0 animate-fade-up flex-col justify-center bg-slate-50 min-[769px]:order-2"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -127,47 +139,8 @@ export default function ServiceBanners({ banners, variant = "section" }) {
               />
             </div>
           ))}
+          {controls}
         </div>
-
-        {/* Controls under the banner */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          {hasMultiple ? (
-            <div className="flex items-center gap-3 rounded-full bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous banner"
-                className="rounded px-1 text-sm text-navy-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
-              >
-                ←
-              </button>
-              <div className="flex items-center gap-2" role="group" aria-label="Choose a banner">
-                {banners.map((banner, index) => (
-                  <button
-                    key={banner.id}
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`Show banner ${index + 1}`}
-                    aria-current={index === activeIndex ? "true" : undefined}
-                    className={`h-2.5 w-2.5 rounded-full transition ${index === activeIndex ? "bg-maroon-700" : "bg-slate-300 hover:bg-slate-500"}`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next banner"
-                className="rounded px-1 text-sm text-navy-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
-              >
-                →
-              </button>
-            </div>
-          ) : (
-            <span />
-          )}
-          {requestServiceButton}
-        </div>
-
         {serviceDialog}
       </div>
     );
@@ -179,7 +152,7 @@ export default function ServiceBanners({ banners, variant = "section" }) {
         <div
           className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200 scale-[0.8]"
         >
-          <div className="relative aspect-[16/9] w-full bg-slate-100">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
             {banners.map((banner, index) => (
               <div
                 key={banner.id}
@@ -197,50 +170,8 @@ export default function ServiceBanners({ banners, variant = "section" }) {
                 />
               </div>
             ))}
+            {controls}
           </div>
-          {hasMultiple && (
-            <div className="flex items-center justify-center gap-3 border-t border-slate-100 px-4 py-3">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous service banner"
-                className="rounded px-2 py-1 text-sm text-navy-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
-              >
-                ←
-              </button>
-              <div className="flex gap-2" role="group" aria-label="Choose a service banner">
-                {banners.map((banner, index) => (
-                  <button
-                    key={banner.id}
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`Show banner ${index + 1}`}
-                    aria-current={index === activeIndex ? "true" : undefined}
-                    className={`h-2.5 w-2.5 rounded-full transition ${index === activeIndex ? "bg-maroon-700" : "bg-slate-300 hover:bg-slate-500"}`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next service banner"
-                className="rounded px-2 py-1 text-sm text-navy-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
-              >
-                →
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaused((value) => !value)}
-                aria-label={paused ? "Play automatic slides" : "Pause automatic slides"}
-                className="ml-2 rounded border border-slate-300 px-2.5 py-1 text-xs font-semibold text-navy-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-700"
-              >
-                {paused ? "Play" : "Pause"}
-              </button>
-            </div>
-          )}
-        </div>
-        <div className="text-center">
-          {requestServiceButton}
         </div>
       </div>
       {serviceDialog}

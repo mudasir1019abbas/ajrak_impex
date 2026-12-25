@@ -3,6 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import { MapPin, Phone, Mail } from "@/components/Icons";
 import { contactInfo } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
+import { SectionTitle } from "@/components/UI";
 
 export const metadata = buildPageMetadata({
   title: "Contact Us",
@@ -15,7 +16,11 @@ export default function Contact() {
   return (
     <>
       <section className="ajrak-pattern overflow-x-clip py-8 sm:py-10">
+        <SectionTitle
+           title="Let's Connect"
+          />
         <div className="mx-auto grid min-w-0 max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          
           <ContactForm />
 
           <Reveal direction="right" className="min-w-0 space-y-6">

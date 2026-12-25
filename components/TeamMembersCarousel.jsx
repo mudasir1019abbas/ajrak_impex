@@ -1,10 +1,26 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 function TeamMemberCard({ member, index }) {
   const isLegal = member.team === "Legal";
+  const [expertiseOpen, setExpertiseOpen] = useState(false);
+  const expertiseTriggerRef = useRef(null);
+  const expertiseCloseRef = useRef(null);
+  const hasOpenedExpertiseRef = useRef(false);
+  const hasMoreExpertise =
+    member.details?.length > 1 ||
+    member.details?.some((detail) => detail.length > 75);
+
+  useEffect(() => {
+    if (expertiseOpen) {
+      hasOpenedExpertiseRef.current = true;
+      expertiseCloseRef.current?.focus();
+    } else if (hasOpenedExpertiseRef.current) {
+      expertiseTriggerRef.current?.focus();
+    }
+  }, [expertiseOpen]);
 
   return (
     <div
@@ -14,11 +30,11 @@ function TeamMemberCard({ member, index }) {
       <article
         id={member.id}
         aria-labelledby={`${member.id}-name`}
-        className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-maroon-700/30 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
+        className="relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-maroon-700/30 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
       >
-        <div className="relative shrink-0 px-4 pb-5 pt-14">
+        <div className="relative shrink-0 px-4 pb-3 pt-11">
           <span
-            className={`absolute right-4 top-4 z-10 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+            className={`absolute right-3 top-3 z-10 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
               isLegal
                 ? "bg-navy-800 text-white"
                 : "bg-maroon-700 text-white"
@@ -27,20 +43,20 @@ function TeamMemberCard({ member, index }) {
             {member.team}
           </span>
 
-          <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full bg-maroon-50 shadow-md ring-4 ring-white">
+          <div className="relative mx-auto h-24 w-24 overflow-hidden rounded-full bg-maroon-50 shadow-md ring-4 ring-white">
             {member.image ? (
               <Image
                 src={member.image}
                 alt={`Portrait of ${member.name}`}
                 fill
-                sizes="144px"
+                sizes="96px"
                 className="object-cover object-[50%_35%]"
               />
             ) : (
               <span
                 role="img"
                 aria-label={`Initials avatar for ${member.name}; photograph not provided`}
-                className="flex h-full w-full items-center justify-center text-4xl font-extrabold tracking-wider text-maroon-700"
+                className="flex h-full w-full items-center justify-center text-3xl font-extrabold tracking-wider text-maroon-700"
               >
                 {member.initials}
               </span>
@@ -48,80 +64,106 @@ function TeamMemberCard({ member, index }) {
           </div>
         </div>
 
-        <div className="px-4 py-4 text-center">
+        <div className="flex flex-1 flex-col items-center px-4 pb-4 pt-2 text-center">
           <h3
             id={`${member.id}-name`}
-            className="break-words text-lg font-extrabold leading-6 text-navy-800"
+            className="break-words text-base font-extrabold leading-5 text-navy-800"
           >
             {member.name}
           </h3>
 
-          <p className="mt-2 text-sm font-semibold leading-6 text-maroon-700">
+          <p className="mt-1 text-sm font-semibold leading-5 text-maroon-700">
             {member.role}
           </p>
 
           {member.qualification && (
-            <p className="mt-1 text-sm leading-6 text-slate-600">
+            <p className="mt-0.5 text-xs leading-5 text-slate-600">
               {member.qualification}
             </p>
           )}
 
           {member.details?.length > 0 && (
-            <div className="mt-3 space-y-2 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-600">
+            <div className="mt-2 w-full border-t border-slate-100 pt-2 text-xs leading-5 text-slate-600">
               {member.details.map((detail) => (
-                <p key={detail}>{detail}</p>
+                <p key={detail} className={hasMoreExpertise ? "line-clamp-2" : undefined}>
+                  {detail}
+                </p>
               ))}
+              {hasMoreExpertise && (
+                <button
+                  type="button"
+                  ref={expertiseTriggerRef}
+                  onClick={() => setExpertiseOpen(true)}
+                  aria-label={`View all expertise for ${member.name}`}
+                  className="mt-2 rounded font-semibold text-maroon-700 underline decoration-maroon-700/40 underline-offset-2 hover:text-maroon-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700 focus-visible:ring-offset-2"
+                >
+                  More
+                </button>
+              )}
             </div>
           )}
         </div>
+
+        {expertiseOpen && (
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby={`${member.id}-expertise-title`}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              setExpertiseOpen(false);
+            }
+          }}
+          className="absolute inset-0 z-20 overflow-y-auto rounded-xl border border-maroon-700/20 bg-white p-4 text-left shadow-inner sm:p-5"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-maroon-700">
+                {member.name}
+              </p>
+              <h2
+                id={`${member.id}-expertise-title`}
+                className="mt-1 text-xl font-extrabold text-navy-800"
+              >
+                Expertise
+              </h2>
+            </div>
+            <button
+              type="button"
+              ref={expertiseCloseRef}
+              onClick={() => setExpertiseOpen(false)}
+              aria-label={`Close expertise for ${member.name}`}
+              className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">×</span>
+            </button>
+          </div>
+          <div className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            {member.details?.map((detail) => (
+              <p key={detail}>{detail}</p>
+            ))}
+          </div>
+        </div>
+        )}
       </article>
     </div>
   );
 }
 
-const scrollButtonClass =
-  "inline-flex h-10 w-10 items-center justify-center rounded-full border border-maroon-700 bg-white text-maroon-700 shadow-sm transition hover:bg-maroon-700 hover:text-white";
-
 export default function TeamMembersCarousel({ members, label = "team members" }) {
-  const scrollerRef = useRef(null);
-
-  const scrollByDirection = (distance) => {
-    scrollerRef.current?.scrollBy({ left: distance, behavior: "smooth" });
-  };
-
   return (
     <div className="pb-4">
-      <div className="mb-3 hidden items-center justify-between gap-2 sm:flex">
-        <button
-          type="button"
-          aria-label={`Scroll ${label} backward`}
-          onClick={() => scrollByDirection(-312)}
-          className={scrollButtonClass}
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          aria-label={`Scroll ${label} forward`}
-          onClick={() => scrollByDirection(312)}
-          className={scrollButtonClass}
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
-
       <div
-        ref={scrollerRef}
-        className="flex flex-row flex-wrap gap-3 sm:flex-nowrap sm:snap-x sm:snap-mandatory sm:overflow-x-auto sm:scrollbar-none"
+        role="list"
+        aria-label={label}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
         {members.map((member, index) => (
           <div
             key={member.id}
-            className="box-border flex-[1_1_calc(50%-6px)] snap-start sm:flex-[1_0_300px]"
+            role="listitem"
+            className="min-w-0"
           >
             <TeamMemberCard member={member} index={index} />
           </div>

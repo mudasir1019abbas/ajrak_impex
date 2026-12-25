@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import TeamMembersCarousel from "@/components/TeamMembersCarousel";
 import { Arrow } from "@/components/Icons";
-import { Button } from "@/components/UI";
+import { Button, SectionTitle } from "@/components/UI";
 import { coreTeamMembers, legalTeamMembers } from "@/data/team";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -14,48 +14,25 @@ export const metadata = buildPageMetadata({
 
 
 export default function Team() {
+  const members = [...legalTeamMembers, ...coreTeamMembers];
+
   return (
     <div className="min-w-0 overflow-x-clip">
 
     <div className="py-4 sm:py-6">
+        
         <div className="mx-auto min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-12">
-            {[
-              { id: "legal-team", title: "Legal Team", members: legalTeamMembers },
-              { id: "core-team", title: "Core Team", members: coreTeamMembers },
-            ].map(({ id, title, members }) => (
-              <section
-                key={id}
-                id={id}
-                aria-labelledby={`${id}-title`}
-                className="scroll-mt-24"
-              >
-                {id === "legal-team" && (
-                  <span
-                    id="leadership"
-                    className="block h-0 scroll-mt-24"
-                    aria-hidden="true"
-                  />
-                )}
+          <section
+            id="our-team"
+            aria-labelledby="our-team-title"
+            className="scroll-mt-24"
+          >
+            <SectionTitle
+              title="Meet Our Team"
+            />
 
-                <div className="mb-6 flex items-center gap-4">
-                  <h2
-                    id={`${id}-title`}
-                    className="text-xl font-extrabold text-navy-800 sm:text-2xl"
-                  >
-                    {title}
-                  </h2>
-
-                  <span
-                    aria-hidden="true"
-                    className="h-px flex-1 bg-maroon-700/20"
-                  />
-                </div>
-
-                <TeamMembersCarousel members={members} label={title} />
-              </section>
-            ))}
-          </div>
+            <TeamMembersCarousel members={members} label="Our Team" />
+          </section>
         </div>
       </div>
 

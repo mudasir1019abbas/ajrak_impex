@@ -14,7 +14,7 @@ export const navItems = [
   { label: "Products", to: "/products" },
   { label: "How We Work", to: "/how-we-work" },
   { 
-    label: "News",
+    label: "Updates",
     to: "/news",
     // children:[
     //   {label:"Blogs", to:"/blogs"},
