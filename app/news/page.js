@@ -64,17 +64,7 @@ export const newsArticles = [
 
 export default async function NewsPage() {
   // Send only what the list needs; full article bodies stay on the server.
-  const articles = (await getNewsSummaries()).map(({ slug, title, date, publishedAt, tag, text, image, isDb, id }) => ({
-    slug,
-    title,
-    date,
-    publishedAt,
-    tag,
-    text,
-    image,
-    isDb,
-    id,
-  }));
+  const articles = await getNewsSummaries();
   return (
     <Suspense fallback={null}>
       <NewsList articles={articles} />

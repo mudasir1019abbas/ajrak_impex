@@ -28,7 +28,7 @@ export default function ServiceBanners({ banners, variant = "section" }) {
   if (!banners.length) return null;
 
   const controls = (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 bg-gradient-to-t from-navy-900/60 to-transparent px-3 pb-3 pt-8 sm:px-5 sm:pb-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-start justify-between gap-3 bg-gradient-to-t from-navy-900/60 to-transparent px-3 pb-3 pt-8 sm:px-5 sm:pb-4">
       {hasMultiple ? (
         <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-transparent px-3 py-2">
           <div className="flex items-center gap-2" role="group" aria-label="Choose a banner">

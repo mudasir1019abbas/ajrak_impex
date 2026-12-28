@@ -27,7 +27,7 @@ export default async function Services() {
       <section className="w-full min-w-0 overflow-x-clip bg-white py-8 sm:py-10">
         <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            title="Explore Our Categories"
+            title="Explore Our Products"
           />
           <ProductCatalog categories={groups} />
           {/* <p className="mt-6 text-center text-sm text-slate-500">

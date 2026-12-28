@@ -1,8 +1,8 @@
+import { cacheLife } from "next/cache";
 import { getSiteUrl } from "@/lib/seo";
-import productCategories from "@/data/products";
 import { serviceDivisions, services } from "@/data/services";
-import { newsArticles } from "@/app/news/page";
-import { blogPosts } from "@/data/blogs";
+import { getBlogSummaries, getNewsSummaries } from "@/lib/cms";
+import { getPublicProductGroups } from "@/lib/publicProducts";
 
 const STATIC_LAST_MODIFIED = new Date("2026-11-29T00:00:00.000Z");
 
@@ -15,15 +15,23 @@ const staticRoutes = [
   { path: "/team", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blogs", changeFrequency: "weekly", priority: 0.8 },
   { path: "/news", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/updates", changeFrequency: "weekly", priority: 0.8 },
   { path: "/careers", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/models/trade-with-us", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/models/back-a-product", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/models/grow-with-us", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/business-services", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/education-services", changeFrequency: "monthly", priority: 0.7 },
 ];
 
-export default function sitemap() {
+export default async function sitemap() {
+  "use cache";
+  cacheLife("hours");
+
   const siteUrl = getSiteUrl();
+  const [{ groups }, blogPosts, newsArticles] = await Promise.all([
+    getPublicProductGroups(),
+    getBlogSummaries(),
+    getNewsSummaries(),
+  ]);
 
   const staticEntries = staticRoutes.map(({ path, changeFrequency, priority }) => ({
     url: `${siteUrl}${path === "/" ? "" : path}`,
@@ -32,7 +40,7 @@ export default function sitemap() {
     priority,
   }));
 
-  const productEntries = productCategories.map((category) => ({
+  const productEntries = groups.map((category) => ({
     url: `${siteUrl}/products/${category.slug}`,
     lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: "weekly",
@@ -54,7 +62,7 @@ export default function sitemap() {
   }));
 
   const newsEntries = newsArticles.map((article) => {
-    const parsed = Date.parse(article.date);
+    const parsed = Date.parse(article.publishedAt || article.date);
     return {
       url: `${siteUrl}/news/${article.slug}`,
       lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
@@ -63,31 +71,20 @@ export default function sitemap() {
     };
   });
 
-  const blogEntries = blogPosts
-    .filter((post) => post.status === "published")
-    .flatMap((post) => {
-      const parsed = Date.parse(post.publishedAt || post.date);
-      return ["en", "ur"].map((language) => ({
-        url: `${siteUrl}/${language}/blog/${post.slug}`,
-        lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
-        changeFrequency: "monthly",
-        priority: 0.7,
-      }));
-    });
-
-  const productItemEntries = productCategories.flatMap((category) =>
-    category.products.map((product) => ({
-      url: `${siteUrl}/products/${category.slug}/${product.slug}`,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "weekly",
+  const blogEntries = blogPosts.flatMap((post) => {
+    const parsed = Date.parse(post.publishedAt || post.date);
+    const languages = post.isDb ? ["en"] : ["en", "ur"];
+    return languages.map((language) => ({
+      url: `${siteUrl}/${language}/blog/${post.slug}`,
+      lastModified: Number.isNaN(parsed) ? STATIC_LAST_MODIFIED : new Date(parsed),
+      changeFrequency: "monthly",
       priority: 0.7,
-    }))
-  );
+    }));
+  });
 
   return [
     ...staticEntries,
     ...productEntries,
-    ...productItemEntries,
     ...divisionEntries,
     ...serviceEntries,
     ...newsEntries,

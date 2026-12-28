@@ -1,10 +1,10 @@
 // Database-backed content is resolved per request; render blocking so metadata stays in <head>.
 export const instant = false;
 
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import ImageBox from "@/components/ImageBox";
 import Reveal from "@/components/Reveal";
+import ProductCatalog from "@/components/ProductCatalog";
 import { Arrow, Container, FileCheck, Globe, Truck } from "@/components/Icons";
 import { Button, SectionTitle } from "@/components/UI";
 import JsonLd from "@/components/JsonLd";
@@ -108,31 +108,7 @@ export default async function ProductCategoryPage({ params }) {
           <SectionTitle
             title={`Explore ${category.title}`}
           />
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {category.products.map((product) => (
-              <Link
-                key={product.slug}
-                href={`/products/${category.slug}/${product.slug}`}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                  <ImageBox
-                    src={product.image}
-                    alt={product.alt}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    fill
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 items-center justify-between gap-2 px-4 py-4">
-                  <h3 className="break-words font-bold leading-6 text-navy-800 transition-colors group-hover:text-maroon-700">
-                    {product.title}
-                  </h3>
-                  <Arrow className="h-4 w-4 shrink-0 text-maroon-700 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProductCatalog categories={[category]} />
         </div>
       </section>
 
