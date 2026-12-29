@@ -6,6 +6,7 @@ import hussainPortrait from "@/public/images/team/core-team/ct1.jpeg";
 import shoaibPortrait from "@/public/images/team/legal-team/lt4.jpeg";
 import rajaPortrait from "@/public/images/team/legal-team/lt3.jpeg";
 import imranPortrait from "@/public/images/team/legal-team/lt2.jpeg";
+import munawarPortrait from "@/public/images/team/core-team/ct5.jpeg";
 
 export const legalTeamMembers = [
   {
@@ -64,6 +65,14 @@ export const coreTeamMembers = [
     details: [
       "Corporate Strategy, Business Development, Corporate Governance, CSR & Sustainability",
     ],
+  },
+  {
+    id: "munawar",
+    name: "Ms. Munawar",
+    team: "Core",
+    image:munawarPortrait,
+    role: "Manager People & Culture",
+    initials: "Ms",
   },
   {
     id: "um-e-farwa",

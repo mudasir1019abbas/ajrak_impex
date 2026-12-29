@@ -1,26 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 function TeamMemberCard({ member, index }) {
   const isLegal = member.team === "Legal";
-  const [expertiseOpen, setExpertiseOpen] = useState(false);
-  const expertiseTriggerRef = useRef(null);
-  const expertiseCloseRef = useRef(null);
-  const hasOpenedExpertiseRef = useRef(false);
-  const hasMoreExpertise =
-    member.details?.length > 1 ||
-    member.details?.some((detail) => detail.length > 75);
-
-  useEffect(() => {
-    if (expertiseOpen) {
-      hasOpenedExpertiseRef.current = true;
-      expertiseCloseRef.current?.focus();
-    } else if (hasOpenedExpertiseRef.current) {
-      expertiseTriggerRef.current?.focus();
-    }
-  }, [expertiseOpen]);
+  const expertise =
+    member.details?.length > 0
+      ? member.details
+      : [member.role, member.qualification].filter(Boolean);
 
   return (
     <div
@@ -30,7 +17,8 @@ function TeamMemberCard({ member, index }) {
       <article
         id={member.id}
         aria-labelledby={`${member.id}-name`}
-        className="relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-maroon-700/30 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
+        tabIndex={0}
+        className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-maroon-700/30 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700 focus-visible:ring-offset-2 motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
       >
         <div className="relative shrink-0 px-4 pb-3 pt-11">
           <span
@@ -81,71 +69,26 @@ function TeamMemberCard({ member, index }) {
               {member.qualification}
             </p>
           )}
-
-          {member.details?.length > 0 && (
-            <div className="mt-2 w-full border-t border-slate-100 pt-2 text-xs leading-5 text-slate-600">
-              {member.details.map((detail) => (
-                <p key={detail} className={hasMoreExpertise ? "line-clamp-2" : undefined}>
-                  {detail}
-                </p>
-              ))}
-              {hasMoreExpertise && (
-                <button
-                  type="button"
-                  ref={expertiseTriggerRef}
-                  onClick={() => setExpertiseOpen(true)}
-                  aria-label={`View all expertise for ${member.name}`}
-                  className="mt-2 rounded font-semibold text-maroon-700 underline decoration-maroon-700/40 underline-offset-2 hover:text-maroon-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700 focus-visible:ring-offset-2"
-                >
-                  More
-                </button>
-              )}
-            </div>
-          )}
         </div>
 
-        {expertiseOpen && (
         <div
-          role="dialog"
-          aria-modal="false"
           aria-labelledby={`${member.id}-expertise-title`}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              event.preventDefault();
-              setExpertiseOpen(false);
-            }
-          }}
-          className="absolute inset-0 z-20 overflow-y-auto rounded-xl border border-maroon-700/20 bg-white p-4 text-left shadow-inner sm:p-5"
+          className={`absolute inset-x-0 bottom-0 z-10 h-1/2 translate-y-full overflow-y-auto p-4 text-left text-white opacity-0 shadow-inner transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none ${
+            isLegal ? "bg-navy-800" : "bg-maroon-700"
+          }`}
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-maroon-700">
-                {member.name}
-              </p>
-              <h2
-                id={`${member.id}-expertise-title`}
-                className="mt-1 text-xl font-extrabold text-navy-800"
-              >
-                Expertise
-              </h2>
-            </div>
-            <button
-              type="button"
-              ref={expertiseCloseRef}
-              onClick={() => setExpertiseOpen(false)}
-              aria-label={`Close expertise for ${member.name}`}
-              className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon-700"
-            >
-              <span aria-hidden="true" className="text-xl leading-none">×</span>
-            </button>
-          </div>
-          <div className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
-            {member.details?.map((detail) => (
+          <h4
+            id={`${member.id}-expertise-title`}
+            className="text-sm font-bold uppercase tracking-wider text-white"
+          >
+            Expertise
+          </h4>
+          <div className="mt-2 space-y-2 text-xs leading-5 text-white/90">
+            {expertise.map((detail) => (
               <p key={detail}>{detail}</p>
             ))}
           </div>
         </div>
-        )}
       </article>
     </div>
   );
